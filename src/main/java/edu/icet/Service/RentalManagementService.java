@@ -1,4 +1,4 @@
 package edu.icet.Service;
 
-public class RentalManagementService {
+public interface RentalManagementService {
 }

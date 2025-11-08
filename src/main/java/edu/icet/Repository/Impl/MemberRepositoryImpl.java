@@ -1,4 +1,6 @@
 package edu.icet.Repository.Impl;
 
-public class MemberRepositoryImpl {
+import edu.icet.Repository.MemberRepository;
+
+public class MemberRepositoryImpl implements MemberRepository {
 }

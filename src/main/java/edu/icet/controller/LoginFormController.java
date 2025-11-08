@@ -1,6 +1,9 @@
 package edu.icet.controller;
 
-import Stage.CreateStage;
+import edu.icet.Service.Impl.MemberManagementServiceImpl;
+import edu.icet.Service.MemberManagementService;
+import edu.icet.Stage.CreateStage;
+import edu.icet.model.Member;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -23,9 +26,6 @@ public class LoginFormController implements Initializable {
 
 
     @FXML
-    private Button btnCreateAcc;
-
-    @FXML
     private Button btnLogin;
 
     @FXML
@@ -41,22 +41,10 @@ public class LoginFormController implements Initializable {
     Stage memberDashboard = CreateStage.createMemberDashboard();
 
     @FXML
-    void btnCreateAccOnAction(ActionEvent event) {
-        Stage register = CreateStage.createRegisterStage();
-        try {
-            register.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Register.fxml"))));
-            register.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-
-    @FXML
     void btnLoginOnAction(ActionEvent event) {
         if (checkRole().equals("Admin")){
             adminDashboard.show();
-        } else if (checkRole().equals("Member")) {
+        } else if (checkRole().equals("Member")){
             memberDashboard.show();
         }else if(checkRole().equals(null)){
             Alert alert = new Alert(Alert.AlertType.ERROR);

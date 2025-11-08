@@ -1,4 +1,6 @@
 package edu.icet.Service.Impl;
 
-public class RentalManagementServiceImpl {
+import edu.icet.Service.RentalManagementService;
+
+public class RentalManagementServiceImpl implements RentalManagementService {
 }

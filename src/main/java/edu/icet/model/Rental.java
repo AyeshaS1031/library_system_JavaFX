@@ -17,5 +17,5 @@ public class Rental {
     private LocalDate dueDate;
     private LocalDate returnDate;
     private double fine;
-    private String status;
+    private RentalStatus status;
 }

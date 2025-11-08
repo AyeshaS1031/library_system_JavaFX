@@ -1,4 +1,6 @@
 package edu.icet.Repository.Impl;
 
-public class RentalRepositoryImpl {
+import edu.icet.Repository.RentalRepository;
+
+public class RentalRepositoryImpl implements RentalRepository {
 }

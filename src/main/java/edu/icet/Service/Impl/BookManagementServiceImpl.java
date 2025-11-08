@@ -1,4 +1,6 @@
 package edu.icet.Service.Impl;
 
-public class BookManagementServiceImpl {
+import edu.icet.Service.BookManagementService;
+
+public class BookManagementServiceImpl implements BookManagementService {
 }
