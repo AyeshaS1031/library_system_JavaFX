@@ -24,7 +24,6 @@ import java.util.ResourceBundle;
 public class LoginFormController implements Initializable {
 
 
-
     @FXML
     private Button btnLogin;
 
@@ -32,7 +31,7 @@ public class LoginFormController implements Initializable {
     private ComboBox<?> cmboRole;
 
     @FXML
-    private TextField txtEmail;
+    private TextField txtMemberID;
 
     @FXML
     private TextField txtPassword;
@@ -40,22 +39,44 @@ public class LoginFormController implements Initializable {
     Stage adminDashboard = CreateStage.createAdminDashboard();
     Stage memberDashboard = CreateStage.createMemberDashboard();
 
+    MemberManagementService memberManagementService = new MemberManagementServiceImpl();
+
+
+
+
     @FXML
     void btnLoginOnAction(ActionEvent event) {
-        if (checkRole().equals("Admin")){
-            adminDashboard.show();
-        } else if (checkRole().equals("Member")){
-            memberDashboard.show();
-        }else if(checkRole().equals(null)){
+        String role = checkRole();
+
+        if (role == null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Select your role!");
             alert.showAndWait();
+            return;
+        }
+        try {
+            if (role.equals("Admin")) {
+
+                adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Admin_dashboard.fxml"))));
+                adminDashboard.show();
+
+            } else if (role.equals("Member")) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+                Scene scene = new Scene(loader.load());
+                MemberDashboardFormController memberDB = loader.getController();
+
+                Member member = memberManagementService.searchMember(txtMemberID.getText());
+                memberDB.setMember(member);
+
+                memberDashboard.setScene(scene);
+                memberDashboard.show();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
-
-
     }
-    public String checkRole(){
+    public String checkRole(){ // add hashed password and memberID checking later
         if (cmboRole.getValue().equals("Admin")) {
             return "Admin";
         }else if(cmboRole.getValue().equals("Member")){
@@ -72,14 +93,5 @@ public class LoginFormController implements Initializable {
         roleList.add("Admin");
         roleList.add("Member");
         cmboRole.setItems(roleList);
-
-        try {
-            adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Admin_dashboard.fxml"))));
-
-            memberDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Member_dashboard.fxml"))));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
     }
 }

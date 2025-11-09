@@ -19,8 +19,7 @@
             <Button fx:id="btnLogin" layoutX="444.0" layoutY="287.0" mnemonicParsing="false" onAction="#btnLoginOnAction" prefHeight="30.0" prefWidth="71.0" text="Log in" />
             <ComboBox fx:id="cmboRole" layoutX="404.0" layoutY="228.0" prefWidth="150.0" promptText="select your role" />
             <TextField fx:id="txtPassword" layoutX="403.0" layoutY="173.0" promptText="password" />
-            <TextField fx:id="txtEmail" layoutX="403.0" layoutY="128.0" promptText="email" />
-            <Button fx:id="btnCreateAcc" layoutX="99.0" layoutY="302.0" mnemonicParsing="false" onAction="#btnCreateAccOnAction" text="Create Account" />
+            <TextField fx:id="txtMemberID" layoutX="403.0" layoutY="128.0" promptText="Member Id" />
          </children>
       </AnchorPane>
    </children>
