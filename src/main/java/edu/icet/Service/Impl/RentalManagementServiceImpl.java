@@ -1,6 +1,19 @@
 package edu.icet.Service.Impl;
 
+import edu.icet.Repository.Impl.RentalRepositoryImpl;
+import edu.icet.Repository.RentalRepository;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.model.RentalStatus;
 
 public class RentalManagementServiceImpl implements RentalManagementService {
+    RentalRepository rentalRepository = new RentalRepositoryImpl();
+    @Override
+    public int getActiveRentalCount(int memberId) {
+        return rentalRepository.countRentalsByStatus(memberId, RentalStatus.ACTIVE);
+    }
+
+    @Override
+    public int getTotalRentalCount(int memberId) {
+        return rentalRepository.countRentalsByID(memberId);
+    }
 }

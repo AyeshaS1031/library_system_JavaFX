@@ -14,9 +14,11 @@
          </image>
       </ImageView>
       <JFXButton fx:id="btnBrowseBook" buttonType="RAISED" layoutX="14.0" layoutY="281.0" onAction="#btnBrowseBookOnAction" text="browse" />
-      <Label fx:id="lblActiveRentalCount" layoutX="225.0" layoutY="93.0" prefHeight="17.0" prefWidth="31.0" />
-      <Label fx:id="lblTotalRentalCount" layoutX="338.0" layoutY="95.0" prefHeight="17.0" prefWidth="31.0" />
+      <Label fx:id="lblActiveRentalCount" layoutX="225.0" layoutY="93.0" prefHeight="17.0" prefWidth="31.0" text="count" />
+      <Label fx:id="lblTotalRentalCount" layoutX="338.0" layoutY="95.0" prefHeight="17.0" prefWidth="31.0" text="count" />
       <JFXButton fx:id="btnRenewMembership" buttonType="RAISED" layoutX="557.0" layoutY="81.0" onAction="#btnRenewMembershipOnAction" text="Renew" />
-      <Label fx:id="lblMemberName" layoutX="210.0" layoutY="6.0" prefHeight="17.0" prefWidth="31.0" />
+      <Label fx:id="lblMemberName" layoutX="210.0" layoutY="6.0" prefHeight="17.0" prefWidth="31.0" text="name" />
+      <Label fx:id="lblMemberSinceDate" layoutX="478.0" layoutY="73.0" prefHeight="17.0" prefWidth="31.0" text="date" />
+      <Label fx:id="lblMemberExpiryDate" layoutX="478.0" layoutY="87.0" prefHeight="17.0" prefWidth="31.0" text="date" />
    </children>
 </AnchorPane>
