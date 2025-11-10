@@ -2,12 +2,14 @@ package edu.icet.Repository.Impl;
 
 import edu.icet.Repository.RentalRepository;
 import edu.icet.db.DBConnection;
+import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 public class RentalRepositoryImpl implements RentalRepository {
     @Override
@@ -34,6 +36,16 @@ public class RentalRepositoryImpl implements RentalRepository {
             ResultSet resultSet = preparedStatement.executeQuery();
             resultSet.next();
             return resultSet.getInt(1);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public List<Rental> ActiveRentalsById(int memberId) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

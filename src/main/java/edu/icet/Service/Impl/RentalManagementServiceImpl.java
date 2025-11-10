@@ -3,7 +3,10 @@ package edu.icet.Service.Impl;
 import edu.icet.Repository.Impl.RentalRepositoryImpl;
 import edu.icet.Repository.RentalRepository;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
+
+import java.util.List;
 
 public class RentalManagementServiceImpl implements RentalManagementService {
     RentalRepository rentalRepository = new RentalRepositoryImpl();
@@ -15,5 +18,10 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     @Override
     public int getTotalRentalCount(int memberId) {
         return rentalRepository.countRentalsByID(memberId);
+    }
+
+    @Override
+    public List<Rental> getActiveRentalsByMemberId(int memberId) {
+        return rentalRepository.ActiveRentalsById(memberId);
     }
 }

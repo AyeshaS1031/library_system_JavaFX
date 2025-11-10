@@ -5,6 +5,7 @@ import javafx.stage.Stage;
 public class CreateStage {
     private static Stage adminDashboard;
     private static Stage memberDashboard;
+    private static Stage browseBook;
 
 
     public static Stage createAdminDashboard(){
@@ -15,5 +16,7 @@ public class CreateStage {
         return memberDashboard == null? memberDashboard=new Stage():memberDashboard;
     }
 
-
+    public static Stage createBrowseBook() {
+        return browseBook == null? browseBook=new Stage():browseBook;
+    }
 }
