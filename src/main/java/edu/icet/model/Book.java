@@ -13,4 +13,5 @@ public class Book {
     private String author;
     private String category;
     private int quantity;
+    private int availableQty;
 }

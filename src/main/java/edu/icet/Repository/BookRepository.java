@@ -1,5 +1,10 @@
 package edu.icet.Repository;
 
+import edu.icet.model.Book;
+
+import java.util.List;
+
 public interface BookRepository {
 
+    List<Book> getAllBooks();
 }

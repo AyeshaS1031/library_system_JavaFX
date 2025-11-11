@@ -1,4 +1,9 @@
 package edu.icet.Service;
 
+import edu.icet.model.Book;
+
+import java.util.List;
+
 public interface BookManagementService {
+    List<Book> getAllBooks();
 }

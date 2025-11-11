@@ -10,12 +10,15 @@ import edu.icet.model.ActiveRental;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.chrono.ChronoLocalDate;
 import java.time.temporal.ChronoUnit;
@@ -123,7 +126,12 @@ public class MemberDashboardFormController {
 
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
-
+        try {
+            browseBook.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/browse_book.fxml"))));
+            browseBook.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -174,7 +182,7 @@ public class MemberDashboardFormController {
         title.setLayoutX(20);
         title.setLayoutY(20);
 
-        Label dueDate = new Label("Due: " + activeRental.getDueDate().toString());
+        Label dueDate = new Label("Due: " + activeRental.getDueDate());
         dueDate.setLayoutX(20);
         dueDate.setLayoutY(50);
 
