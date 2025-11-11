@@ -17,5 +17,5 @@ public class Member {
     private String address;
     private String password;
     private LocalDate membershipDate;
-    private LocalDate membershipExpiry;
+    private LocalDate membershipExpiryDate;
 }

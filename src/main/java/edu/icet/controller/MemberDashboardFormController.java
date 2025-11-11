@@ -1,18 +1,24 @@
 package edu.icet.controller;
 
 import com.jfoenix.controls.JFXButton;
+import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
+import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class MemberDashboardFormController {
@@ -62,6 +68,7 @@ public class MemberDashboardFormController {
     Stage browseBook = CreateStage.createBrowseBook();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
+    MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
     public void setMember(Member member) {
         this.loggedInMember = member;
@@ -69,15 +76,49 @@ public class MemberDashboardFormController {
 
         if (loggedInMember != null) {
             lblMemberName.setText(loggedInMember.getName());
-            lblActiveRentalCount.setText(String.valueOf(rentalManagementService.getActiveRentalCount(loggedInMember.getMemberId())));
 
+            lblActiveRentalCount.setText(String.valueOf(rentalManagementService.getActiveRentalCount(loggedInMember.getMemberId())));
             lblTotalRentalCount.setText(String.valueOf(rentalManagementService.getTotalRentalCount(loggedInMember.getMemberId())));
 
             lblMemberSinceDate.setText(String.valueOf(loggedInMember.getMembershipDate()));
-            lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiry()));
+            lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiryDate()));
+            checkMembershipStatus();
 
             loadActiveRentals(member.getMemberId());
         }
+    }
+
+    private void checkMembershipStatus() {
+        LocalDate expiryDate = loggedInMember.getMembershipExpiryDate();
+        LocalDate today = LocalDate.now();
+
+        if(today.isBefore(expiryDate)){
+            lblMemberExpiryDate.setStyle("-fx-text-fill: green;");
+            btnRenewMembership.setDisable(true);
+        } else if (today.isAfter(expiryDate)) {
+            lblMemberExpiryDate.setStyle("-fx-text-fill: red;");
+            btnRenewMembership.setDisable(false);
+        }else if (ChronoUnit.DAYS.between(today,expiryDate)<30){
+            lblMemberExpiryDate.setStyle("-fx-text-fill: orange;");
+            btnRenewMembership.setDisable(false);
+        }
+    }
+
+    @FXML
+    void btnRenewMembershipOnAction(ActionEvent event) {
+        boolean isRenew = memberManagementService.renewMemberShip(loggedInMember.getMemberId());
+        if (isRenew){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION, "Membership Renewed for 1 year!");
+            alert.showAndWait();
+
+            loggedInMember.setMembershipExpiryDate(loggedInMember.getMembershipExpiryDate().plusYears(1));
+            lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiryDate()));
+            checkMembershipStatus();
+        }else {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to Renew Membership!!");
+            alert.showAndWait();
+        }
+
     }
 
     @FXML
@@ -110,10 +151,7 @@ public class MemberDashboardFormController {
 
     }
 
-    @FXML
-    void btnRenewMembershipOnAction(ActionEvent event) {
-        
-    }
+
 
     private void loadActiveRentals(int memberId) {
         List<ActiveRental> activeRentals = rentalManagementService.getActiveRentalsByMemberId(memberId);

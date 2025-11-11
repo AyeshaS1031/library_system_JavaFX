@@ -33,4 +33,16 @@ public class MemberRepositoryImpl implements MemberRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public boolean renewMemberShip(int memberId) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("UPDATE member SET membership_expire_date = DATE_ADD(membership_expire_date, INTERVAL 1 YEAR) WHERE member_id = ?");
+            preparedStatement.setObject(1,memberId);
+            return preparedStatement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

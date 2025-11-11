@@ -57,11 +57,11 @@ public class LoginFormController implements Initializable {
         try {
             if (role.equals("Admin")) {
 
-                adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Admin_dashboard.fxml"))));
+                adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin/Admin_dashboard.fxml"))));
                 adminDashboard.show();
 
             } else if (role.equals("Member")) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member/Member_dashboard.fxml"));
                 Scene scene = new Scene(loader.load());
                 MemberDashboardFormController memberDB = loader.getController();
 

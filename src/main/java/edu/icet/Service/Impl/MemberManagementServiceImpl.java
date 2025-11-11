@@ -21,4 +21,9 @@ public class MemberManagementServiceImpl implements MemberManagementService {
         return memberRepository.searchByID(MemberID);
 
     }
+
+    @Override
+    public boolean renewMemberShip(int memberId) {
+        return memberRepository.renewMemberShip(memberId);
+    }
 }
