@@ -4,8 +4,8 @@ import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
+import edu.icet.model.ActiveRental;
 import edu.icet.model.Member;
-import edu.icet.model.Rental;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -52,7 +52,7 @@ public class MemberDashboardFormController {
 
     @FXML
     private Label lblTotalRentalCount;
-    
+
     @FXML
     private VBox vboxActiveRentals;
 
@@ -67,7 +67,7 @@ public class MemberDashboardFormController {
         this.loggedInMember = member;
         System.out.println(loggedInMember);
 
-        if (loggedInMember!= null){
+        if (loggedInMember != null) {
             lblMemberName.setText(loggedInMember.getName());
             lblActiveRentalCount.setText(String.valueOf(rentalManagementService.getActiveRentalCount(loggedInMember.getMemberId())));
 
@@ -75,6 +75,8 @@ public class MemberDashboardFormController {
 
             lblMemberSinceDate.setText(String.valueOf(loggedInMember.getMembershipDate()));
             lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiry()));
+
+            loadActiveRentals(member.getMemberId());
         }
     }
 
@@ -110,14 +112,40 @@ public class MemberDashboardFormController {
 
     @FXML
     void btnRenewMembershipOnAction(ActionEvent event) {
-
+        
     }
 
     private void loadActiveRentals(int memberId) {
-        List<Rental> activeRentals = rentalManagementService.getActiveRentalsByMemberId(memberId);
+        List<ActiveRental> activeRentals = rentalManagementService.getActiveRentalsByMemberId(memberId);
+
+        for (ActiveRental activeRental : activeRentals) {
+            AnchorPane card = createRentalCard(activeRental);
+            vboxActiveRentals.getChildren().add(card);
+        }
 
 
     }
 
+    private AnchorPane createRentalCard(ActiveRental activeRental) {
+        AnchorPane card = new AnchorPane();
+        card.setPrefSize(500, 120);
+        card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #cccccc; -fx-padding: 10;");
 
+        Label title = new Label(activeRental.getTitle());
+        title.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        title.setLayoutX(20);
+        title.setLayoutY(20);
+
+        Label dueDate = new Label("Due: " + activeRental.getDueDate().toString());
+        dueDate.setLayoutX(20);
+        dueDate.setLayoutY(50);
+
+        Label status = new Label(String.valueOf(activeRental.getStatus()));
+        status.setLayoutX(400);
+        status.setLayoutY(20);
+        status.setStyle("-fx-text-fill: green; -fx-font-weight: bold;");
+
+        card.getChildren().addAll(title, dueDate, status);
+        return card;
+    }
 }

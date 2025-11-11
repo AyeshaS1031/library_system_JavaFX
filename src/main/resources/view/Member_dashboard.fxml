@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
@@ -41,10 +42,10 @@
             <StackPane prefHeight="836.0" prefWidth="1193.0" BorderPane.alignment="CENTER">
                <children>
                   <ScrollPane prefHeight="825.0" prefWidth="1203.0">
-                    <content>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="921.0" prefWidth="1196.0">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="921.0" prefWidth="1196.0">
                            <children>
-                              <ImageView fitHeight="819.0" fitWidth="1185.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                              <ImageView fitHeight="819.0" fitWidth="1185.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="108.0706787109375" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="11.0" AnchorPane.topAnchor="-5.0">
                                  <image>
                                     <Image url="@../img/member-dashboard-scrollable.png" />
                                  </image>
@@ -106,10 +107,14 @@
                                     <Font name="Arial" size="12.0" />
                                  </font>
                               </JFXButton>
-                              <VBox fx:id="vboxActiveRentals" spacing="15" padding="10.0" />
+                              <VBox fx:id="vboxActiveRentals" alignment="CENTER" layoutX="182.0" layoutY="257.0" prefHeight="20.0" prefWidth="700.0">
+                                 <padding>
+                                    <Insets bottom="10" left="10" right="10" top="10" />
+                                 </padding>
+                              </VBox>
                            </children>
                         </AnchorPane>
-                    </content>
+                     </content>
                   </ScrollPane>
                </children>
             </StackPane>

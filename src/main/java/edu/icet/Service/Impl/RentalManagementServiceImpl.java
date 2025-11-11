@@ -3,6 +3,7 @@ package edu.icet.Service.Impl;
 import edu.icet.Repository.Impl.RentalRepositoryImpl;
 import edu.icet.Repository.RentalRepository;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
 
@@ -21,7 +22,7 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     }
 
     @Override
-    public List<Rental> getActiveRentalsByMemberId(int memberId) {
+    public List<ActiveRental> getActiveRentalsByMemberId(int memberId) {
         return rentalRepository.ActiveRentalsById(memberId);
     }
 }

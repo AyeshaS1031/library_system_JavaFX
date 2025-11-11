@@ -2,6 +2,7 @@ package edu.icet.Repository.Impl;
 
 import edu.icet.Repository.RentalRepository;
 import edu.icet.db.DBConnection;
+import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
 
@@ -9,6 +10,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class RentalRepositoryImpl implements RentalRepository {
@@ -42,10 +44,28 @@ public class RentalRepositoryImpl implements RentalRepository {
     }
 
     @Override
-    public List<Rental> ActiveRentalsById(int memberId) {
-        try {
-            Connection connection = DBConnection.getInstance().getConnection();
+    public List<ActiveRental> ActiveRentalsById(int memberId) {
+        List< ActiveRental > rentals = new ArrayList<>();
+        String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
+                "        FROM rental" +
+                "        JOIN book ON rental.book_id = book.book_id" +
+                "        WHERE rental.member_id = ? AND rental.status = 'ACTIVE';");
 
+        try {
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,memberId);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while(resultSet.next()){
+                rentals.add(new ActiveRental(
+                        resultSet.getInt("rental_id"),
+                        resultSet.getInt("book_id"),
+                        resultSet.getString("title"),
+                        resultSet.getDate("issue_date").toLocalDate(),
+                        resultSet.getDate("due_date").toLocalDate(),
+                        RentalStatus.valueOf(resultSet.getString("status"))
+                ));
+            }
+            return rentals;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

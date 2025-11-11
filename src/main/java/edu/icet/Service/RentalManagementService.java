@@ -1,6 +1,6 @@
 package edu.icet.Service;
 
-import edu.icet.model.Rental;
+import edu.icet.model.ActiveRental;
 
 import java.util.List;
 
@@ -9,5 +9,5 @@ public interface RentalManagementService {
 
     int getTotalRentalCount(int memberId);
 
-    List<Rental> getActiveRentalsByMemberId(int memberId);
+    List<ActiveRental> getActiveRentalsByMemberId(int memberId);
 }
