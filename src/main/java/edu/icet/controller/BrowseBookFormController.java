@@ -6,15 +6,14 @@ import com.jfoenix.controls.JFXTextField;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
 import edu.icet.model.Book;
+import edu.icet.model.CartItem;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
@@ -55,7 +54,14 @@ public class BrowseBookFormController implements Initializable {
     @FXML
     private JFXTextField txtSearchField;
 
+    List<CartItem> cartItems = new ArrayList<>();
+
     BookManagementService bookManagementService = new BookManagementServiceImpl();
+
+    public void addCartItems(List<CartItem> cartItems) {
+        this.cartItems = cartItems;
+        lblCartCount.setText(String.valueOf(cartItems.size()));
+    }
 
     @FXML
     void btnCartOnAction(ActionEvent event) {
@@ -103,12 +109,16 @@ public class BrowseBookFormController implements Initializable {
         gridPaneBook.setPadding(new Insets(10));
 
         for (Book book : books) {
+
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/book_card.fxml"));
                 AnchorPane card = loader.load();
 
-                BookCardController controller = loader.getController();
-                controller.setBook(book);
+                BookCardController bookCardController = loader.getController();
+                bookCardController.setBook(book);
+
+                bookCardController.setBrowseBookController(this);
+                System.out.println(this);
 
                 gridPaneBook.add(card, column, row);
 
@@ -117,8 +127,6 @@ public class BrowseBookFormController implements Initializable {
                     column = 0;
                     row++;
                 }
-
-
             } catch (IOException e) {
                 e.printStackTrace();
             }
