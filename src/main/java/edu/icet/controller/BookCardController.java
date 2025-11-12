@@ -52,7 +52,7 @@ public class BookCardController {
 
 
 
-    List<CartItem> cartItems = new ArrayList<>();
+
     private Book book;
 
     public void setBook(Book book) {
@@ -76,8 +76,7 @@ public class BookCardController {
 
     @FXML
     void btnAddToCartOnAction(ActionEvent event) {
-        cartItems.add(new CartItem(book.getBookId()));
-        browseBookFormController.addCartItems(cartItems);
+        browseBookFormController.addCartItems(new CartItem(book.getBookId()));
     }
 
     @FXML
@@ -86,7 +85,7 @@ public class BookCardController {
             generateQRCode(book);
         }else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setContentText("No QR is assigned to this bbook");
+            alert.setContentText("No QR is assigned to this book");
             alert.showAndWait();
         }
 

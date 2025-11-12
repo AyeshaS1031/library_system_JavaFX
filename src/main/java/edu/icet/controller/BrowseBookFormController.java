@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -58,10 +59,25 @@ public class BrowseBookFormController implements Initializable {
 
     BookManagementService bookManagementService = new BookManagementServiceImpl();
 
-    public void addCartItems(List<CartItem> cartItems) {
-        this.cartItems = cartItems;
+    public void addCartItems(CartItem cartItem) {
+        if (cartItems.size() >= 3) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Cart Limit Reached");
+            alert.setContentText("you can only add upto 3 books!");
+            return;
+        }
+        for (CartItem item : cartItems) {
+            if (item.getBookId() == cartItem.getBookId()) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setContentText("This book is already added to cart!");
+                return;
+            }
+        }
+        cartItems.add(cartItem);
         lblCartCount.setText(String.valueOf(cartItems.size()));
+        System.out.println(cartItems.toString());
     }
+
 
     @FXML
     void btnCartOnAction(ActionEvent event) {
