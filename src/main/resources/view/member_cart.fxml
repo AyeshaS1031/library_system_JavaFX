@@ -87,17 +87,18 @@
                                                 <Image url="@../img/mem-cart-content.png" />
                                             </image>
                                         </ImageView>
-                              <JFXButton layoutX="319.0" layoutY="521.0" prefHeight="26.0" prefWidth="112.0" style="-fx-background-color: #000000;" text="Confirm Request" textFill="WHITE">
+                              <JFXButton fx:id="btnConfirmRequest" layoutX="319.0" layoutY="521.0" onAction="#btnConfirmRequestOnAction" prefHeight="26.0" prefWidth="112.0" style="-fx-background-color: #000000;" text="Confirm Request" textFill="WHITE">
                                  <font>
                                     <Font name="Arial" size="12.0" />
                                  </font>
                               </JFXButton>
-                              <JFXButton layoutX="232.0" layoutY="521.0" prefHeight="26.0" prefWidth="80.0" style="-fx-background-color: #d00000;" text="Cancel " textFill="WHITE">
+                              <JFXButton fx:id="btnCancelRequest" layoutX="232.0" layoutY="521.0" onAction="#btnCancelRequestOnAction" prefHeight="26.0" prefWidth="80.0" style="-fx-background-color: #d00000;" text="Cancel " textFill="WHITE">
                                  <font>
                                     <Font name="Arial" size="12.0" />
                                  </font>
                               </JFXButton>
                               <VBox fx:id="vBoxCartItems" layoutX="86.0" layoutY="231.0" prefHeight="246.0" prefWidth="357.0" />
+                              <VBox fx:id="vBoxReservations" layoutX="534.0" layoutY="231.0" prefHeight="258.0" prefWidth="547.0" />
                                     </children>
                                 </AnchorPane>
                             </content>

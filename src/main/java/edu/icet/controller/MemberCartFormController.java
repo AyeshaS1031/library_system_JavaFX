@@ -36,6 +36,14 @@ public class MemberCartFormController {
     @FXML
     private JFXButton btnNotification;
 
+    @FXML
+    private JFXButton btnConfirmRequest;
+
+    @FXML
+    private JFXButton btnCancelRequest;
+    @FXML
+    private VBox vBoxReservations;
+
     BookManagementService bookManagementService= new BookManagementServiceImpl();
 
     @FXML
@@ -80,10 +88,57 @@ public class MemberCartFormController {
         category.setStyle("-fx-background-color: #74da8f; -fx-background-radius: 5; -fx-font-weight: bold;");
 
         card.getChildren().addAll(title, author, category);
-
-
         return card;
     }
+
+    @FXML
+    void btnCancelRequestOnAction(ActionEvent event) {
+
+    }
+
+    @FXML
+    void btnConfirmRequestOnAction(ActionEvent event) {
+        displayReservation(booksInCart);
+    }
+
+    private void displayReservation(List<CartItem> booksInCart) {
+        for(CartItem confirmedBook: booksInCart){
+            Book book = bookManagementService.searchBookById(confirmedBook.getBookId());
+            AnchorPane card = createReservationCard(book);
+            vBoxReservations.getChildren().add(card);
+        }
+
+    }
+
+    private AnchorPane createReservationCard(Book book) {
+        AnchorPane card = new AnchorPane();
+        card.setPrefSize(300, 120);
+        card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #cccccc; -fx-padding: 10;");
+
+        Label title = new Label(book.getTitle());
+        title.setStyle("-fx-font-size: 12px; -fx-font-weight: bold;");
+        title.setLayoutX(20);
+        title.setLayoutY(20);
+
+        Label author = new Label( book.getAuthor());
+        author.setStyle("-fx-font-size: 12px; -fx-font-style: italic;");
+        author.setLayoutX(20);
+        author.setLayoutY(50);
+
+        Label category = new Label(book.getCategory());
+        category.setLayoutX(280);
+        category.setLayoutY(20);
+        category.setStyle("-fx-background-color: #74da8f; -fx-background-radius: 5; -fx-font-weight: bold;");
+
+        Label requestStatus = new Label("Pending");
+        requestStatus.setLayoutX(300);
+        requestStatus.setLayoutY(50);
+        requestStatus.setStyle("-fx-background-color: #da6a6a; -fx-background-radius: 5; -fx-font-weight: bold;");
+
+        card.getChildren().addAll(title, author, category,requestStatus);
+        return card;
+    }
+
 
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
