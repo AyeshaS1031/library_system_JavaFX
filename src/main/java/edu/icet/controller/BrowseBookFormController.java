@@ -5,17 +5,21 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Stage.CreateStage;
 import edu.icet.model.Book;
 import edu.icet.model.CartItem;
+import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -54,6 +58,8 @@ public class BrowseBookFormController implements Initializable {
 
     @FXML
     private JFXTextField txtSearchField;
+    Stage memberDashboard = CreateStage.createMemberDashboard();
+    Stage memberCart = CreateStage.createMemberCart();
 
     List<CartItem> cartItems = new ArrayList<>();
 
@@ -81,7 +87,15 @@ public class BrowseBookFormController implements Initializable {
 
     @FXML
     void btnCartOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
+            memberCart.setScene(new Scene(loader.load()));
+            MemberCartFormController controller=loader.getController();
+            controller.setCartAndMember(cartItems,member);
+            memberCart.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -91,7 +105,15 @@ public class BrowseBookFormController implements Initializable {
 
     @FXML
     void btnMemberDashboardOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            memberDashboard.setScene(new Scene(loader.load()));
+            MemberDashboardFormController controller =loader.getController();
+            controller.setMember(member);
+            memberDashboard.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -147,5 +169,10 @@ public class BrowseBookFormController implements Initializable {
                 e.printStackTrace();
             }
         }
+    }
+    Member member;
+
+    public void setMember(Member loggedInMember) {
+        this.member=loggedInMember;
     }
 }

@@ -17,4 +17,9 @@ public class BookManagementServiceImpl implements BookManagementService {
 
         return  bookRepository.getAllBooks();
     }
+
+    @Override
+    public Book searchBookById(int bookId) {
+        return bookRepository.getBookById(bookId);
+    }
 }

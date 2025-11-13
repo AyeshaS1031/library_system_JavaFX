@@ -127,8 +127,13 @@ public class MemberDashboardFormController {
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
         try {
-            browseBook.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/browse_book.fxml"))));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
+            browseBook.setScene(new Scene(loader.load()));
+            BrowseBookFormController controller = loader.getController();
+            controller.setMember(loggedInMember);
+
             browseBook.show();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

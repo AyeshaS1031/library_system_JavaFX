@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface BookManagementService {
     List<Book> getAllBooks();
+
+    Book searchBookById(int bookId);
 }

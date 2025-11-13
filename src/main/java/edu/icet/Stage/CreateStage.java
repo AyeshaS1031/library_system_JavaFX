@@ -6,6 +6,8 @@ public class CreateStage {
     private static Stage adminDashboard;
     private static Stage memberDashboard;
     private static Stage browseBook;
+    private static Stage memberCart;
+
 
 
     public static Stage createAdminDashboard(){
@@ -18,5 +20,8 @@ public class CreateStage {
 
     public static Stage createBrowseBook() {
         return browseBook == null? browseBook=new Stage():browseBook;
+    }
+    public static Stage createMemberCart() {
+        return memberCart == null? memberCart=new Stage():memberCart;
     }
 }
