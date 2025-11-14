@@ -45,4 +45,46 @@ public class MemberRepositoryImpl implements MemberRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public boolean updateMemberDetails(int memberId, String name, String email, String contact) {
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement("UPDATE member SET name = ? ,  email = ?,  phone= ? WHERE member_id= ?;");
+
+            preparedStatement.setObject(1,name);
+            preparedStatement.setObject(2,email);
+            preparedStatement.setObject(3,contact);
+            preparedStatement.setObject(4,memberId);
+
+            return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public boolean updatePassword(String password, int memberId) {
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement("UPDATE member SET password = ? WHERE member_id= ?;");
+            preparedStatement.setObject(1,password);
+            preparedStatement.setObject(2,memberId);
+            return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public boolean updateAddress(int memberId, String address) {
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement("UPDATE member SET address = ? WHERE member_id= ?;");
+            preparedStatement.setObject(1,address);
+            preparedStatement.setObject(2,memberId);
+            return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

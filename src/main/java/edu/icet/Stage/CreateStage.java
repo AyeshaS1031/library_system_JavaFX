@@ -8,6 +8,7 @@ public class CreateStage {
     private static Stage browseBook;
     private static Stage memberCart;
     private static Stage myRentals;
+    private static Stage myProfile;
 
 
 
@@ -28,5 +29,9 @@ public class CreateStage {
 
     public static Stage createMyRentals() {
         return myRentals == null? myRentals=new Stage():myRentals;
+    }
+
+    public static Stage createMyProfile() {
+        return myProfile == null? myProfile=new Stage():myProfile;
     }
 }

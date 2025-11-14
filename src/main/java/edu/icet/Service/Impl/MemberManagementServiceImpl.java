@@ -1,16 +1,9 @@
 package edu.icet.Service.Impl;
 
-import com.mysql.cj.protocol.Resultset;
 import edu.icet.Repository.Impl.MemberRepositoryImpl;
 import edu.icet.Repository.MemberRepository;
 import edu.icet.Service.MemberManagementService;
-import edu.icet.db.DBConnection;
 import edu.icet.model.Member;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 
 public class MemberManagementServiceImpl implements MemberManagementService {
 
@@ -25,5 +18,20 @@ public class MemberManagementServiceImpl implements MemberManagementService {
     @Override
     public boolean renewMemberShip(int memberId) {
         return memberRepository.renewMemberShip(memberId);
+    }
+
+    @Override
+    public boolean updateMemberDetails(int memberId, String name, String email, String contact) {
+        return memberRepository.updateMemberDetails(memberId,name,email,contact);
+    }
+
+    @Override
+    public boolean updatePassword(String password, int memberId) {
+        return memberRepository.updatePassword(password,memberId);
+    }
+
+    @Override
+    public boolean updateAddressDetails(int memberId, String address) {
+        return memberRepository.updateAddress(memberId,address);
     }
 }

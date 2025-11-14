@@ -69,6 +69,7 @@ public class MemberDashboardFormController {
 
     Stage browseBook = CreateStage.createBrowseBook();
     Stage myRentals = CreateStage.createMyRentals();
+    Stage myProfile = CreateStage.createMyProfile();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
@@ -150,6 +151,17 @@ public class MemberDashboardFormController {
 
     @FXML
     void btnMyProfileOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_profile.fxml"));
+            myProfile.setScene(new Scene(loader.load()));
+            MyProfileFormController controller = loader.getController();
+            controller.setMember(loggedInMember);
+            System.out.println(loggedInMember);
+            myProfile.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
 
     }
 
@@ -165,7 +177,7 @@ public class MemberDashboardFormController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        ;
+
     }
 
     @FXML
