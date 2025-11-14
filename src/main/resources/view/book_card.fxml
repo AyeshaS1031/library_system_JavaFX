@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="180.0" prefWidth="187.0" style="-fx-background-color: #fcffe5; -fx-background-radius: 12;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.BookCardController">
+<AnchorPane prefHeight="180.0" prefWidth="187.0" style="-fx-background-color: #fcffe5; -fx-background-radius: 12;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.member.BookCardController">
    <effect>
       <DropShadow />
    </effect>

@@ -1,4 +1,4 @@
-package edu.icet.controller;
+package edu.icet.controller.member;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
@@ -138,6 +138,9 @@ public class BrowseBookFormController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+       displayBooks();
+    }
+    private void displayBooks(){
         List<Book> books = bookManagementService.getAllBooks();
         int column = 0;
         int row = 0;

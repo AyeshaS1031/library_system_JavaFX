@@ -3,6 +3,7 @@ package edu.icet.Repository;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
+import javafx.collections.ObservableList;
 
 import java.util.List;
 
@@ -12,4 +13,6 @@ public interface RentalRepository {
     int countRentalsByID(int memberId);
 
     List<ActiveRental> ActiveRentalsById(int memberId);
+
+    ObservableList<Rental> getAllRentals(int memberId);
 }

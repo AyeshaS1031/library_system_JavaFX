@@ -5,6 +5,8 @@ import edu.icet.db.DBConnection;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,6 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RentalRepositoryImpl implements RentalRepository {
+
+    ObservableList<Rental> rentals = FXCollections.observableArrayList();
     @Override
     public int countRentalsByStatus(int memberId, RentalStatus rentalStatus) {
         try {
@@ -69,5 +73,35 @@ public class RentalRepositoryImpl implements RentalRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+
+    @Override
+    public ObservableList<Rental> getAllRentals(int memberId) {
+        String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
+                "        FROM rental" +
+                "        JOIN book ON rental.book_id = book.book_id" +
+                "        WHERE rental.member_id = ? ");
+
+        try {
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,memberId);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while(resultSet.next()){
+                rentals.add(new Rental(
+                        resultSet.getInt("rental_id"),
+                        resultSet.getInt("member_id"),
+                        resultSet.getInt("book_id"),
+                        resultSet.getDate("issue_date").toLocalDate(),
+                        resultSet.getDate("due_date").toLocalDate(),
+                        resultSet.getDate("return_date").toLocalDate(),
+                        resultSet.getDouble("fine"),
+                        RentalStatus.valueOf(resultSet.getString("status"))
+                ));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rentals;
     }
 }

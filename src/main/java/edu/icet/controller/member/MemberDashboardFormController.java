@@ -1,4 +1,4 @@
-package edu.icet.controller;
+package edu.icet.controller.member;
 
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.Impl.MemberManagementServiceImpl;
@@ -20,7 +20,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
@@ -69,13 +68,13 @@ public class MemberDashboardFormController {
     private Member loggedInMember;
 
     Stage browseBook = CreateStage.createBrowseBook();
+    Stage myRentals = CreateStage.createMyRentals();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
     public void setMember(Member member) {
         this.loggedInMember = member;
-        System.out.println(loggedInMember);
 
         if (loggedInMember != null) {
             lblMemberName.setText(loggedInMember.getName());
@@ -156,7 +155,17 @@ public class MemberDashboardFormController {
 
     @FXML
     void btnMyRentalsOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
+            myRentals.setScene(new Scene(loader.load()));
+            MemberRentalsFormController controller = loader.getController();
+            controller.setMember(loggedInMember);
+            System.out.println(loggedInMember);
+            myRentals.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        ;
     }
 
     @FXML

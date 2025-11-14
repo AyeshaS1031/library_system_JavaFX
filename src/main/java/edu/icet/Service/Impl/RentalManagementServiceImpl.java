@@ -6,6 +6,7 @@ import edu.icet.Service.RentalManagementService;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
+import javafx.collections.ObservableList;
 
 import java.util.List;
 
@@ -24,5 +25,10 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     @Override
     public List<ActiveRental> getActiveRentalsByMemberId(int memberId) {
         return rentalRepository.ActiveRentalsById(memberId);
+    }
+
+    @Override
+    public ObservableList<Rental> getAllRentals(int memberId) {
+        return rentalRepository.getAllRentals(memberId);
     }
 }

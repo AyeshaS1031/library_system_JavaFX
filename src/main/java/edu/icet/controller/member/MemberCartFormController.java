@@ -1,4 +1,4 @@
-package edu.icet.controller;
+package edu.icet.controller.member;
 
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.BookManagementService;
@@ -8,7 +8,6 @@ import edu.icet.model.CartItem;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -97,8 +96,9 @@ public class MemberCartFormController {
     }
 
     @FXML
-    void btnConfirmRequestOnAction(ActionEvent event) {
+    void btnConfirmRequestOnAction(ActionEvent event) { //same list gets displayed again //clearCart
         displayReservation(booksInCart);
+
     }
 
     private void displayReservation(List<CartItem> booksInCart) {
@@ -130,7 +130,7 @@ public class MemberCartFormController {
         category.setLayoutY(20);
         category.setStyle("-fx-background-color: #74da8f; -fx-background-radius: 5; -fx-font-weight: bold;");
 
-        Label requestStatus = new Label("Pending");
+        Label requestStatus = new Label("Pending"); //Fix the request status later
         requestStatus.setLayoutX(300);
         requestStatus.setLayoutY(50);
         requestStatus.setStyle("-fx-background-color: #da6a6a; -fx-background-radius: 5; -fx-font-weight: bold;");

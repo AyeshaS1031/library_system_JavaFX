@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXComboBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="469.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.member.MemberRentalsFormController">
+    <children>
+        <BorderPane layoutX="-6.0" prefHeight="917.0" prefWidth="1368.0">
+            <top>
+                <HBox prefHeight="50.0" prefWidth="1376.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                            <children>
+                                <ImageView fitHeight="50.0" fitWidth="1394.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../img/mem-cart-topbar.png" />
+                                    </image>
+                                </ImageView>
+                                <Label fx:id="lblMemberName" layoutX="400.0" layoutY="7.0" prefHeight="33.0" prefWidth="391.0">
+                                    <font>
+                                        <Font name="Arial Bold" size="25.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </AnchorPane>
+                    </children>
+                </HBox>
+            </top>
+            <left>
+                <VBox prefHeight="824.0" prefWidth="169.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                            <children>
+                                <ImageView fitHeight="853.0" fitWidth="169.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../img/member-sidebar.png" />
+                                    </image>
+                                </ImageView>
+                                <JFXButton buttonType="RAISED" layoutX="26.0" layoutY="54.0" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="Dashboard" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnBrowseBook" buttonType="RAISED" layoutX="26.0" layoutY="118.0" onAction="#btnBrowseBookOnAction" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="Browse Books" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnCart" buttonType="RAISED" layoutX="26.0" layoutY="180.0" onAction="#btnCartOnAction" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="Cart" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnMyRentals" buttonType="RAISED" layoutX="26.0" layoutY="243.0" onAction="#btnMyRentalsOnAction" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="My Rentals" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnNotification" buttonType="RAISED" layoutX="26.0" layoutY="307.0" onAction="#btnNotificationOnAction" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="Notifications" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnMyProfile" buttonType="RAISED" layoutX="26.0" layoutY="369.0" onAction="#btnMyProfileOnAction" prefHeight="32.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="My Profile" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnLogOut" buttonType="RAISED" layoutX="26.0" layoutY="434.0" onAction="#btnLogOutOnAction" prefHeight="33.0" prefWidth="115.0" style="-fx-background-color: #000000;" text="Log out" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                            </children>
+                        </AnchorPane>
+                    </children>
+                </VBox>
+            </left>
+            <center>
+                <StackPane prefHeight="836.0" prefWidth="1193.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <ScrollPane prefHeight="825.0" prefWidth="1203.0">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1081.0" prefWidth="1196.0">
+                                    <children>
+                                        <ImageView fitHeight="929.0" fitWidth="1185.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="134.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="11.0" AnchorPane.topAnchor="-5.0">
+                                            <image>
+                                                <Image url="@../img/mem-rentals-content.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox fx:id="vboxActiveRentals" alignment="CENTER" layoutX="182.0" layoutY="257.0" prefHeight="20.0" prefWidth="700.0">
+                                            <padding>
+                                                <Insets bottom="10" left="10" right="10" top="10" />
+                                            </padding>
+                                        </VBox>
+                              <JFXComboBox fx:id="cmboFilterBy" layoutX="173.0" layoutY="87.0" onAction="#cmboFilterByOnAction" prefHeight="30.0" prefWidth="801.0" promptText="     Filter By" style="-fx-background-color: #ffffff;" unFocusColor="#4d4d4d3b" />
+                              <TableView fx:id="tblMyRentals" layoutX="159.0" layoutY="216.0" prefHeight="437.0" prefWidth="831.0">
+                                <columns>
+                                  <TableColumn fx:id="colBook" prefWidth="140.0" />
+                                  <TableColumn fx:id="colCheckOutDate" prefWidth="163.0" />
+                                    <TableColumn fx:id="colDueDate" prefWidth="183.0" />
+                                    <TableColumn fx:id="colReturnDate" prefWidth="194.0" />
+                                    <TableColumn fx:id="colStatus" prefWidth="163.0" />
+                                </columns>
+                              </TableView>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </StackPane>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>

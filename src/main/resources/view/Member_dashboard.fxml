@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="469.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.MemberDashboardFormController">
+<AnchorPane prefHeight="469.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.member.MemberDashboardFormController">
    <children>
       <BorderPane layoutX="-6.0" prefHeight="917.0" prefWidth="1368.0">
          <top>
@@ -23,7 +23,7 @@
                      <children>
                         <ImageView fitHeight="50.0" fitWidth="1394.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../img/member-topbar.png" />
+                              <Image url="@../img/member-db-topbar.png" />
                            </image>
                         </ImageView>
                         <Label fx:id="lblMemberName" layoutX="400.0" layoutY="7.0" prefHeight="33.0" prefWidth="391.0" text="name">
@@ -98,24 +98,24 @@
                                     <Image url="@../img/member-dashboard-scrollable.png" />
                                  </image>
                               </ImageView>
-                              <Label fx:id="lblActiveRentalCount" layoutX="289.0" layoutY="177.0" prefHeight="32.0" prefWidth="11.0" text="3" textAlignment="JUSTIFY">
+                              <Label fx:id="lblActiveRentalCount" layoutX="289.0" layoutY="178.0" prefHeight="32.0" prefWidth="11.0" text="3" textAlignment="JUSTIFY">
                                  <font>
                                     <Font name="System Bold" size="22.0" />
                                  </font>
                               </Label>
-                              <JFXButton fx:id="btnRenewMembership" layoutX="698.0" layoutY="186.0" minHeight="21.0" onAction="#btnRenewMembershipOnAction" prefHeight="25.0" prefWidth="80.0" style="-fx-background-color: #000000; -fx-background-radius: 5;" text="Renew" textFill="WHITE">
+                              <JFXButton fx:id="btnRenewMembership" layoutX="708.0" layoutY="186.0" minHeight="21.0" onAction="#btnRenewMembershipOnAction" prefHeight="25.0" prefWidth="80.0" style="-fx-background-color: #000000; -fx-background-radius: 5;" text="Renew" textFill="WHITE">
                                  <font>
                                     <Font name="Arial" size="10.0" />
                                  </font>
                               </JFXButton>
-                              <Label fx:id="lblMemberSinceDate" layoutX="734.0" layoutY="145.0" prefHeight="18.0" prefWidth="84.0" text="date" textAlignment="RIGHT" />
-                              <Label fx:id="lblMemberExpiryDate" layoutX="733.0" layoutY="165.0" prefHeight="18.0" prefWidth="84.0" text="date" />
-                              <Label fx:id="lblTotalRentalCount" layoutX="509.0" layoutY="177.0" prefHeight="32.0" prefWidth="11.0" text="3" textAlignment="JUSTIFY">
+                              <Label fx:id="lblMemberSinceDate" layoutX="744.0" layoutY="147.0" prefHeight="18.0" prefWidth="84.0" text="date" textAlignment="RIGHT" />
+                              <Label fx:id="lblMemberExpiryDate" layoutX="744.0" layoutY="166.0" prefHeight="18.0" prefWidth="84.0" text="date" />
+                              <Label fx:id="lblTotalRentalCount" layoutX="515.0" layoutY="179.0" prefHeight="32.0" prefWidth="11.0" text="3" textAlignment="JUSTIFY">
                                  <font>
                                     <Font name="System Bold" size="22.0" />
                                  </font>
                               </Label>
-                              <VBox fx:id="vboxActiveRentals" alignment="CENTER" layoutX="182.0" layoutY="257.0" prefHeight="20.0" prefWidth="700.0">
+                              <VBox fx:id="vboxActiveRentals" alignment="CENTER" layoutX="182.0" layoutY="328.0" prefHeight="247.0" prefWidth="700.0">
                                  <padding>
                                     <Insets bottom="10" left="10" right="10" top="10" />
                                  </padding>
