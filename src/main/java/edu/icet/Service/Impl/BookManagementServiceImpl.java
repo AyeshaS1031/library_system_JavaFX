@@ -22,4 +22,14 @@ public class BookManagementServiceImpl implements BookManagementService {
     public Book searchBookById(int bookId) {
         return bookRepository.getBookById(bookId);
     }
+
+    @Override
+    public Book searchBookByTitle(String title) {
+        return bookRepository.getBookByTitle(title);
+    }
+
+    @Override
+    public Book searchBookByCategory(String category) {
+        return bookRepository.getBookByCategory(category);
+    }
 }

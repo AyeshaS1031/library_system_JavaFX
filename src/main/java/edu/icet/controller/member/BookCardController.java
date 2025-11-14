@@ -45,9 +45,6 @@ public class BookCardController {
 
     BrowseBookFormController browseBookFormController;
 
-
-
-
     private Book book;
 
     public void setBook(Book book) {

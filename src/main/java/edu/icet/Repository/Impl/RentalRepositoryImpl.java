@@ -3,21 +3,19 @@ package edu.icet.Repository.Impl;
 import edu.icet.Repository.RentalRepository;
 import edu.icet.db.DBConnection;
 import edu.icet.model.ActiveRental;
-import edu.icet.model.Rental;
+import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class RentalRepositoryImpl implements RentalRepository {
 
-    ObservableList<Rental> rentals = FXCollections.observableArrayList();
+    ObservableList<RentalTable> rentals = FXCollections.observableArrayList();
     @Override
     public int countRentalsByStatus(int memberId, RentalStatus rentalStatus) {
         try {
@@ -77,8 +75,8 @@ public class RentalRepositoryImpl implements RentalRepository {
 
 
     @Override
-    public ObservableList<Rental> getAllRentals(int memberId) {
-        String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
+    public ObservableList<RentalTable> getAllRentals(int memberId) {
+        String sql=("SELECT rental.rental_id, rental.member_id ,rental.book_id, rental.issue_date, rental.due_date, rental.return_date, rental.status, book.title" +
                 "        FROM rental" +
                 "        JOIN book ON rental.book_id = book.book_id" +
                 "        WHERE rental.member_id = ? ");
@@ -87,15 +85,18 @@ public class RentalRepositoryImpl implements RentalRepository {
             PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
             preparedStatement.setObject(1,memberId);
             ResultSet resultSet = preparedStatement.executeQuery();
+
             while(resultSet.next()){
-                rentals.add(new Rental(
+                Date date = resultSet.getDate("return_date");
+                LocalDate returnDate = (date != null) ? date.toLocalDate(): null;
+                rentals.add(new RentalTable(
                         resultSet.getInt("rental_id"),
                         resultSet.getInt("member_id"),
                         resultSet.getInt("book_id"),
+                        resultSet.getString("title"),
                         resultSet.getDate("issue_date").toLocalDate(),
                         resultSet.getDate("due_date").toLocalDate(),
-                        resultSet.getDate("return_date").toLocalDate(),
-                        resultSet.getDouble("fine"),
+                        returnDate,
                         RentalStatus.valueOf(resultSet.getString("status"))
                 ));
             }

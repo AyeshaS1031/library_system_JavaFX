@@ -54,4 +54,44 @@ public class BookRepositoryImpl implements BookRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public Book getBookByTitle(String title) {
+        try {
+            Connection connection= DBConnection.getInstance().getConnection();
+            PreparedStatement pstm = connection.prepareStatement("SELECT * FROM book WHERE title=?");
+            pstm.setObject(1,title);
+            ResultSet resultSet = pstm.executeQuery();
+            resultSet.next();
+            return new Book(resultSet.getInt("book_id"),
+                    resultSet.getString("title"),
+                    resultSet.getString("author"),
+                    resultSet.getString("category"),
+                    resultSet.getInt("quantity"),
+                    resultSet.getInt("available_quantity")
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Book getBookByCategory(String category) {
+        try {
+            Connection connection= DBConnection.getInstance().getConnection();
+            PreparedStatement pstm = connection.prepareStatement("SELECT * FROM book WHERE category=?");
+            pstm.setObject(1,category);
+            ResultSet resultSet = pstm.executeQuery();
+            resultSet.next();
+            return new Book(resultSet.getInt("book_id"),
+                    resultSet.getString("title"),
+                    resultSet.getString("author"),
+                    resultSet.getString("category"),
+                    resultSet.getInt("quantity"),
+                    resultSet.getInt("available_quantity")
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

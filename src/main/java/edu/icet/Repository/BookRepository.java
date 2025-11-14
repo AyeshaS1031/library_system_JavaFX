@@ -9,4 +9,8 @@ public interface BookRepository {
     List<Book> getAllBooks();
 
     Book getBookById(int bookId);
+
+    Book getBookByTitle(String title);
+
+    Book getBookByCategory(String category);
 }

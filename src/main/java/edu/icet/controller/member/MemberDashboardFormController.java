@@ -7,6 +7,7 @@ import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.ActiveRental;
+import edu.icet.model.CartItem;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -66,10 +67,12 @@ public class MemberDashboardFormController {
 
 
     private Member loggedInMember;
+    private List<CartItem> cartItems;
 
     Stage browseBook = CreateStage.createBrowseBook();
     Stage myRentals = CreateStage.createMyRentals();
     Stage myProfile = CreateStage.createMyProfile();
+    Stage memberCart = CreateStage.createMemberCart();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
@@ -131,7 +134,6 @@ public class MemberDashboardFormController {
             browseBook.setScene(new Scene(loader.load()));
             BrowseBookFormController controller = loader.getController();
             controller.setMember(loggedInMember);
-
             browseBook.show();
 
         } catch (IOException e) {
@@ -141,6 +143,16 @@ public class MemberDashboardFormController {
 
     @FXML
     void btnCartOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
+            memberCart.setScene(new Scene(loader.load()));
+            MemberCartFormController controller=loader.getController();
+            controller.setMember(loggedInMember);
+            controller.setCart(cartItems);
+            memberCart.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
@@ -219,5 +231,9 @@ public class MemberDashboardFormController {
 
         card.getChildren().addAll(title, dueDate, status);
         return card;
+    }
+
+    public void setCart(List<CartItem> cartItems) {
+        this.cartItems=cartItems;
     }
 }

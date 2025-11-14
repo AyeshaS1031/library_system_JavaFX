@@ -6,13 +6,20 @@ import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
 import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.Stage.CreateStage;
+import edu.icet.model.CartItem;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
 public class MyProfileFormController {
 
@@ -88,29 +95,68 @@ public class MyProfileFormController {
     @FXML
     private JFXTextField txtStreetAdrs;
 
+    Stage memberDashboard = CreateStage.createMemberDashboard();
+    Stage memberCart = CreateStage.createMemberCart();
+    Stage browseBook = CreateStage.createBrowseBook();
+    Stage myRentals = CreateStage.createMyRentals();
+
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
+            browseBook.setScene(new Scene(loader.load()));
+            BrowseBookFormController controller = loader.getController();
+            controller.setMember(member);
+            browseBook.show();
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnCartOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
+            memberCart.setScene(new Scene(loader.load()));
+            MemberCartFormController controller=loader.getController();
+            controller.setMember(member);
+            controller.setCart(cartItems);
+            memberCart.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnLogOutOnAction(ActionEvent event) {
 
     }
-
     @FXML
-    void btnMyProfileOnAction(ActionEvent event) {
-
+    void btnMemberDashboardOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            memberDashboard.setScene(new Scene(loader.load()));
+            MemberDashboardFormController controller = loader.getController();
+            controller.setMember(member);
+            controller.setCart(cartItems);
+            memberDashboard.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnMyRentalsOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
+            myRentals.setScene(new Scene(loader.load()));
+            MemberRentalsFormController controller = loader.getController();
+            controller.setMember(member);
+            myRentals.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -180,7 +226,8 @@ public class MyProfileFormController {
     }
 
 
-    Member member= null;
+    private Member member= null;
+
 
     public void setMember(Member loggedInMember) {
         this.member=loggedInMember;
@@ -209,5 +256,12 @@ public class MyProfileFormController {
             status.setLayoutX(341);
             status.setLayoutY(205);
         }
+    }
+
+    private List<CartItem> cartItems;
+
+
+    public void setCart(List<CartItem> cartItems) {
+        this.cartItems = cartItems;
     }
 }

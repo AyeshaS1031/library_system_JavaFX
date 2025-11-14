@@ -3,25 +3,30 @@ package edu.icet.controller.member;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Stage.CreateStage;
 import edu.icet.model.Book;
 import edu.icet.model.CartItem;
 import edu.icet.model.Member;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 
 
 public class MemberCartFormController {
 
     @FXML
-    private JFXButton btnBrowseBook;
+    private JFXButton btnMemberDashboard;
 
     @FXML
-    private JFXButton btnCart;
+    private JFXButton btnBrowseBook;
 
     @FXML
     private JFXButton btnLogOut;
@@ -40,22 +45,38 @@ public class MemberCartFormController {
 
     @FXML
     private JFXButton btnCancelRequest;
+
     @FXML
     private VBox vBoxReservations;
-
-    BookManagementService bookManagementService= new BookManagementServiceImpl();
 
     @FXML
     private VBox vBoxCartItems;
 
-    List<CartItem> booksInCart;
-    Member member;
+    BookManagementService bookManagementService= new BookManagementServiceImpl();
 
+    Stage memberDashboard = CreateStage.createMemberDashboard();
+    Stage browseBook = CreateStage.createBrowseBook();
+    Stage myProfile = CreateStage.createMyProfile();
+    Stage myRentals = CreateStage.createMyRentals();
 
-    public void setCartAndMember(List<CartItem> cartItems, Member member) {
+    private List<CartItem> rentalRequest;
+    private List<CartItem> booksInCart;
+    private  Member member;
+
+    public void setCart(List<CartItem> cartItems) {
         this.booksInCart=cartItems;
+        if(booksInCart==null){
+            Label label = new Label("Empty cart");
+            vBoxCartItems.getChildren().add(label);
+            btnConfirmRequest.setDisable(true);
+        } else {
+            loadCart(booksInCart);
+        }
+    }
+
+
+    public void setMember( Member member) {
         this.member=member;
-        loadCart(booksInCart);
     }
 
     private void loadCart(List<CartItem> booksInCart) {
@@ -96,13 +117,20 @@ public class MemberCartFormController {
     }
 
     @FXML
-    void btnConfirmRequestOnAction(ActionEvent event) { //same list gets displayed again //clearCart
-        displayReservation(booksInCart);
-
+    void btnConfirmRequestOnAction(ActionEvent event) {
+        setReservation(booksInCart);
+        booksInCart.clear();
+        vBoxCartItems.getChildren().clear();
     }
 
-    private void displayReservation(List<CartItem> booksInCart) {
-        for(CartItem confirmedBook: booksInCart){
+    private void setReservation(List<CartItem> booksInCart) {
+        this.rentalRequest=booksInCart;
+        displayReservation(rentalRequest);
+    }
+
+    private void displayReservation(List<CartItem> rentalRequest) {
+        vBoxCartItems.getChildren().clear();
+        for(CartItem confirmedBook: rentalRequest){
             Book book = bookManagementService.searchBookById(confirmedBook.getBookId());
             AnchorPane card = createReservationCard(book);
             vBoxReservations.getChildren().add(card);
@@ -138,16 +166,33 @@ public class MemberCartFormController {
         card.getChildren().addAll(title, author, category,requestStatus);
         return card;
     }
+    @FXML
+    void btnMemberDashboardOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            memberDashboard.setScene(new Scene(loader.load()));
+            MemberDashboardFormController controller = loader.getController();
+            controller.setMember(member);
+            controller.setCart(booksInCart);
+            memberDashboard.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
+            browseBook.setScene(new Scene(loader.load()));
+            BrowseBookFormController controller = loader.getController();
+            controller.setMember(member);
+            browseBook.show();
 
-    }
-
-    @FXML
-    void btnCartOnAction(ActionEvent event) {
-
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -155,13 +200,33 @@ public class MemberCartFormController {
 
     }
 
+
+
     @FXML
     void btnMyProfileOnAction(ActionEvent event) {
-
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_profile.fxml"));
+            myProfile.setScene(new Scene(loader.load()));
+            MyProfileFormController controller = loader.getController();
+            controller.setMember(member);
+            myProfile.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnMyRentalsOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
+            myRentals.setScene(new Scene(loader.load()));
+            MemberRentalsFormController controller = loader.getController();
+            controller.setMember(member);
+            controller.setCart(booksInCart);
+            myRentals.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
@@ -169,6 +234,4 @@ public class MemberCartFormController {
     void btnNotificationOnAction(ActionEvent event) {
 
     }
-
-
 }

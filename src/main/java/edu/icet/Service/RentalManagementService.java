@@ -1,7 +1,7 @@
 package edu.icet.Service;
 
 import edu.icet.model.ActiveRental;
-import edu.icet.model.Rental;
+import edu.icet.model.RentalTable;
 import javafx.collections.ObservableList;
 
 import java.util.List;
@@ -13,5 +13,5 @@ public interface RentalManagementService {
 
     List<ActiveRental> getActiveRentalsByMemberId(int memberId);
 
-    ObservableList<Rental> getAllRentals(int memberId);
+    ObservableList<RentalTable> getAllRentals(int memberId);
 }
