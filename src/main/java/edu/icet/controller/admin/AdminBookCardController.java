@@ -8,11 +8,13 @@ import com.google.zxing.qrcode.QRCodeWriter;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Stage.CreateStage;
 import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -23,6 +25,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class AdminBookCardController {
@@ -51,6 +54,8 @@ public class AdminBookCardController {
     @FXML
     private Label lblCategory;
 
+    Stage issueBook = CreateStage.createPopUp();
+
     BookManagementService bookManagementService = new BookManagementServiceImpl();
 
 
@@ -64,6 +69,7 @@ public class AdminBookCardController {
         lblAvailability.setText(checkAvailability(book));
         lblCategory.setText(book.getCategory());
     }
+
     private String checkAvailability(Book book) {
         if(book.getAvailableQty()>0){
             return book.getAvailableQty()+"/"+book.getQuantity();
@@ -89,7 +95,16 @@ public class AdminBookCardController {
 
     @FXML
     void btnIssueBookOnAction(ActionEvent event) {
-
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
+        try {
+            issueBook.setScene(new Scene(loader.load()));
+            AdminIssueBookFormController controller = loader.getController();
+            controller.setBook(book);
+            issueBook.centerOnScreen();
+            issueBook.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -101,8 +116,9 @@ public class AdminBookCardController {
             alert.setContentText("No QR is assigned to this book");
             alert.showAndWait();
         }
-
     }
+
+
     public void generateQRCode(Book book){
         String data = "Title: " + book.getTitle() + "\n"
                 + "Author: " + book.getAuthor() + "\n"
@@ -125,8 +141,5 @@ public class AdminBookCardController {
         } catch (WriterException e) {
             throw new RuntimeException(e);
         }
-
     }
-
-
 }

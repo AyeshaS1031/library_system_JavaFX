@@ -1,10 +1,11 @@
 package edu.icet.Service;
 
 import edu.icet.model.ActiveRental;
+import edu.icet.model.RentalStatus;
 import edu.icet.model.RentalTable;
 import javafx.collections.ObservableList;
 
-import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface RentalManagementService {
@@ -19,4 +20,8 @@ public interface RentalManagementService {
     int getTotalActiveRentalCount();
 
     int getOverDueCount() ;
+
+    int generateNextRentalId();
+
+    boolean addRentalRecord(int memberID, int bookID, LocalDate value, LocalDate issueDate, RentalStatus rentalStatus);
 }

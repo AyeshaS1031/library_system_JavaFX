@@ -9,7 +9,7 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class RentalTable {
+public class RentalTable { // created for UI purpose
     private int rentalId;
     private int memberId;
     private int bookId;

@@ -45,4 +45,14 @@ public class RentalManagementServiceImpl implements RentalManagementService {
         LocalDate today = LocalDate.now();
         return rentalRepository.getOverDueRentalsCount(today);
     }
+
+    @Override
+    public int generateNextRentalId() {
+        return rentalRepository.getLastRentalId();
+    }
+
+    @Override
+    public boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus) {
+        return rentalRepository.addRentalRecord(memberID,bookID,dueDate,issueDate,rentalStatus);
+    }
 }

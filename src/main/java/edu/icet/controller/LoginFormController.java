@@ -38,7 +38,7 @@ public class LoginFormController implements Initializable {
     private TextField txtPassword;
 
     Stage adminDashboard = CreateStage.createAdminStage();
-    Stage memberDashboard = CreateStage.createMemberDashboard();
+    Stage memberDashboard = CreateStage.createMemberStage();
 
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 

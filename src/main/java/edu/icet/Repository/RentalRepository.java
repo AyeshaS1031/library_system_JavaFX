@@ -21,4 +21,8 @@ public interface RentalRepository {
     ObservableList<Rental> getAllActiveRentals();
 
     int getOverDueRentalsCount(LocalDate today);
+
+    int getLastRentalId();
+
+    boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus);
 }

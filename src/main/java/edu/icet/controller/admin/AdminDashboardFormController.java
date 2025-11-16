@@ -17,7 +17,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import javax.naming.spi.InitialContextFactory;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -70,6 +69,7 @@ public class AdminDashboardFormController implements Initializable {
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
 
     Stage stage = CreateStage.createAdminStage();
+    Stage issueBook = CreateStage.createPopUp();
 
     private void setLabels(){
 
@@ -81,7 +81,13 @@ public class AdminDashboardFormController implements Initializable {
 
     @FXML
     void btnIssueBooksOnAction(ActionEvent event) {
-
+        try {
+            issueBook.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_issue_book.fxml")))); ;
+            issueBook.centerOnScreen();
+            issueBook.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML

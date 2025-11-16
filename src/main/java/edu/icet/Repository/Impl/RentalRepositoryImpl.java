@@ -150,4 +150,37 @@ public class RentalRepositoryImpl implements RentalRepository {
         }
 
     }
+
+    @Override
+    public int getLastRentalId() {
+        String sql = "SELECT rental_id FROM rental ORDER BY rental_id DESC LIMIT 1";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            resultSet.next();
+            return resultSet.getInt(1);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus) {
+        String sql = "INSERT INTO rental( member_id,book_id,issue_date,due_date,status) VALUES (?, ?, ?, ?, ?);";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+
+            preparedStatement.setObject(1,memberID);
+            preparedStatement.setObject(2,bookID);
+            preparedStatement.setObject(3,issueDate);
+            preparedStatement.setObject(4,dueDate);
+            preparedStatement.setObject(5,rentalStatus);
+
+            return preparedStatement.executeUpdate()>0;
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

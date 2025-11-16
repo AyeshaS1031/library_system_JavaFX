@@ -95,22 +95,17 @@ public class MyProfileFormController {
     @FXML
     private JFXTextField txtStreetAdrs;
 
-    Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage browseBook = CreateStage.createBrowseBook();
-    Stage myRentals = CreateStage.createMyRentals();
-    Stage myProfile = CreateStage.createMyProfile();
-    Stage memberCart = CreateStage.createMemberCart();
+    Stage memberStage = CreateStage.createMemberStage();
 
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
-            browseBook.setScene(new Scene(loader.load()));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_browse_book.fxml"));
+            memberStage.setScene(new Scene(loader.load()));
             BrowseBookFormController controller = loader.getController();
             controller.setMember(member);
-            browseBook.show();
+            memberStage.show();
 
-            myProfile.close();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -121,13 +116,12 @@ public class MyProfileFormController {
     void btnCartOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
-            memberCart.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberCartFormController controller=loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberCart.show();
+            memberStage.show();
 
-            myProfile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -141,13 +135,13 @@ public class MyProfileFormController {
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
-            memberDashboard.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberDashboard.show();
+            memberStage.show();
 
-            myProfile.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -157,12 +151,11 @@ public class MyProfileFormController {
     void btnMyRentalsOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
-            myRentals.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(member);
-            myRentals.show();
+            memberStage.show();
 
-            myProfile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -181,9 +174,11 @@ public class MyProfileFormController {
         if(isUpdateInfo){
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setContentText("Personal details updated successfully!");
+            alert.showAndWait();
         }else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Try again!");
+            alert.showAndWait();
         }
         clearaddressfields();
     }
@@ -201,9 +196,11 @@ public class MyProfileFormController {
             if(isUpdatePw){
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setContentText("password updated successfully!");
+                alert.showAndWait();
             }else{
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setContentText("Invalid or wrong password. Try again!");
+                alert.showAndWait();
             }
         }
         clearPwFields();
@@ -221,9 +218,11 @@ public class MyProfileFormController {
         if(isUpdateInfo){
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setContentText("Personal details updated successfully!");
+            alert.showAndWait();
         }else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Try again!");
+            alert.showAndWait();
         }
         clearInfoFields();
     }

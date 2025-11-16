@@ -1,10 +1,10 @@
 package edu.icet.controller.admin;
 
-import com.beust.ah.A;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Stage.CreateStage;
 import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
 import javafx.event.ActionEvent;
@@ -12,8 +12,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -58,21 +60,42 @@ public class AdminManageBookFormController implements Initializable {
     @FXML
     private JFXTextField txtSearchBook;
 
+    Stage adminStage = CreateStage.createAdminStage();
+    Stage popUpStage= CreateStage.createPopUp();
+
     BookManagementService bookManagementService = new BookManagementServiceImpl();
 
     @FXML
     void btnAddBookOnAction(ActionEvent event) {
-
+        try {
+            popUpStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_addbbook.fxml"))));
+            popUpStage.centerOnScreen();
+            popUpStage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnAdminDashboardOnAction(ActionEvent event) {
+        try {
+            adminStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_dashboard.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        adminStage.show();
 
     }
 
     @FXML
     void btnIssueBooksOnAction(ActionEvent event) {
-
+        try {
+            popUpStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_issue_book.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        popUpStage.centerOnScreen();
+        popUpStage.show();
     }
 
     @FXML
@@ -112,12 +135,25 @@ public class AdminManageBookFormController implements Initializable {
 
     @FXML
     void txtSearchBookOnAction(ActionEvent event) {
+        Book book =bookManagementService.searchBookByTitle(txtSearchBook.getText());
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_book_card.fxml"));
+            AnchorPane card = loader.load();
 
+            BookCardController bookCardController = loader.getController();
+            bookCardController.setBook(book);
+            gridPaneBook.getChildren().clear();
+            gridPaneBook.add(card,0,0);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         List<Book> bookList = bookManagementService.getAllBooks();
+        gridPaneBook.getChildren().clear();
         displayBooks(bookList);
     }
 

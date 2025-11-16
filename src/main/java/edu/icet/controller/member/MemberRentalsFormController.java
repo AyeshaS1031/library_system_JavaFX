@@ -2,9 +2,7 @@ package edu.icet.controller.member;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
-import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
-import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.CartItem;
@@ -33,13 +31,9 @@ public class MemberRentalsFormController implements Initializable {
     ObservableList<RentalTable> myRentalList = FXCollections.observableArrayList();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
-    MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
-    Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage browseBook = CreateStage.createBrowseBook();
-    Stage myRentals = CreateStage.createMyRentals();
-    Stage myProfile = CreateStage.createMyProfile();
-    Stage memberCart = CreateStage.createMemberCart();
+    Stage memberStage = CreateStage.createMemberStage();
+
 
     @FXML
     private JFXButton btnMemberDashboard;
@@ -99,13 +93,12 @@ public class MemberRentalsFormController implements Initializable {
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
-            memberDashboard.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberDashboard.show();
+            memberStage.show();
 
-            myRentals.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -114,12 +107,11 @@ public class MemberRentalsFormController implements Initializable {
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
-            browseBook.setScene(new Scene(loader.load()));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_browse_book.fxml"));
+            memberStage.setScene(new Scene(loader.load()));
             BrowseBookFormController controller = loader.getController();
             controller.setMember(member);
-            browseBook.show();
-            myRentals.close();
+            memberStage.show();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -130,13 +122,12 @@ public class MemberRentalsFormController implements Initializable {
     void btnCartOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
-            memberCart.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberCartFormController controller=loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberCart.show();
+            memberStage.show();
 
-            myRentals.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -151,12 +142,12 @@ public class MemberRentalsFormController implements Initializable {
     void btnMyProfileOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_profile.fxml"));
-            myProfile.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MyProfileFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            myProfile.show();
-            myRentals.close();
+            memberStage.show();
+
 
         } catch (IOException e) {
             throw new RuntimeException(e);

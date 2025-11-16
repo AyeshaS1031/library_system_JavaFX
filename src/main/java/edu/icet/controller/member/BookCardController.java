@@ -84,14 +84,7 @@ public class BookCardController {
 
     }
     public void generateQRCode(Book book, Image QRCode){
-//        String data = "Title: " + book.getTitle() + "\n"
-//                + "Author: " + book.getAuthor() + "\n"
-//                + "Category: " + book.getCategory();
 
-//        try {
-//            BitMatrix bitMatrix = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 200, 200);
-
-//            Image QR = SwingFXUtils.toFXImage(MatrixToImageWriter.toBufferedImage(bitMatrix), null);
             VBox vBox = new VBox(new ImageView(QRCode));
             vBox.setAlignment(Pos.CENTER);
 
@@ -100,9 +93,7 @@ public class BookCardController {
             qrStage.show();
             qrStage.setTitle("QR Code - " + book.getTitle());
             qrStage.setResizable(false);
-//        } catch (WriterException e) {
-//            throw new RuntimeException(e);
-//        }
+
     }
 
     public void setBrowseBookController(BrowseBookFormController browseBookFormController) {

@@ -15,4 +15,6 @@ public interface BookRepository {
     Book getBookByCategory(String category);
 
     void deleteBook(int bookId);
+
+    boolean updateAvailableQty(int bookID);
 }

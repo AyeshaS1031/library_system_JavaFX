@@ -105,4 +105,16 @@ public class BookRepositoryImpl implements BookRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public boolean updateAvailableQty(int bookID) {
+        String sql = "UPDATE books SET available_quantity = available_quantity - 1 WHERE book_id = ?;";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,bookID);
+            return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

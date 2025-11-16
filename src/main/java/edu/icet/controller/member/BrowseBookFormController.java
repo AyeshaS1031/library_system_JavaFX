@@ -65,11 +65,7 @@ public class BrowseBookFormController implements Initializable {
     private JFXTextField txtSearchField;
 
 
-    Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage browseBook = CreateStage.createBrowseBook();
-    Stage myRentals = CreateStage.createMyRentals();
-    Stage myProfile = CreateStage.createMyProfile();
-    Stage memberCart = CreateStage.createMemberCart();
+    Stage memberStage = CreateStage.createMemberStage();
 
     List<CartItem> cartItems = new ArrayList<>();
 
@@ -88,18 +84,19 @@ public class BrowseBookFormController implements Initializable {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Cart Limit Reached");
             alert.setContentText("you can only add upto 3 books!");
+            alert.showAndWait();
             return;
         }
         for (CartItem item : cartItems) {
             if (item.getBookId() == cartItem.getBookId()) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
                 alert.setContentText("This book is already added to cart!");
+                alert.showAndWait();
                 return;
             }
         }
         cartItems.add(cartItem);
         lblCartCount.setText(String.valueOf(cartItems.size()));
-        System.out.println(cartItems.toString());
     }
 
 
@@ -107,13 +104,13 @@ public class BrowseBookFormController implements Initializable {
     void btnCartOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
-            memberCart.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberCartFormController controller=loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberCart.show();
+            memberStage.show();
 
-            browseBook.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -125,13 +122,13 @@ public class BrowseBookFormController implements Initializable {
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
             FXMLLoader loader=new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
-            memberDashboard.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller =loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
-            memberDashboard.show();
+            memberStage.show();
 
-            browseBook.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -141,12 +138,12 @@ public class BrowseBookFormController implements Initializable {
     void btnMyProfileOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_profile.fxml"));
-            myProfile.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MyProfileFormController controller = loader.getController();
             controller.setMember(member);
-            myProfile.show();
+            memberStage.show();
 
-            browseBook.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -156,12 +153,12 @@ public class BrowseBookFormController implements Initializable {
     void btnMyRentalsOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
-            myRentals.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(member);
-            myRentals.show();
+            memberStage.show();
 
-            browseBook.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -173,7 +170,7 @@ public class BrowseBookFormController implements Initializable {
     void txtSearchFieldOnAction(ActionEvent event) {
         Book book =bookManagementService.searchBookByTitle(txtSearchField.getText());
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/book_card.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_book_card.fxml"));
             AnchorPane card = loader.load();
 
             BookCardController bookCardController = loader.getController();
@@ -215,7 +212,7 @@ public class BrowseBookFormController implements Initializable {
         for (Book book : books) {
 
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/book_card.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_book_card.fxml"));
                 AnchorPane card = loader.load();
 
                 BookCardController bookCardController = loader.getController();
@@ -238,8 +235,10 @@ public class BrowseBookFormController implements Initializable {
     }
     @FXML
     void cmboCategoryOnAction(ActionEvent event) {
-         List <Book> books = bookManagementService.searchBookByCategory(String.valueOf(cmboCategory.getValue()));
-         displayBooks(books);
+        List <Book> books = bookManagementService.searchBookByCategory(String.valueOf(cmboCategory.getValue()));
+        gridPaneBook.getChildren().clear();
+        displayBooks(books);
+        books.clear();
     }
 
     @FXML

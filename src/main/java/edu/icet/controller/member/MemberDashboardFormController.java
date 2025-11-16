@@ -69,11 +69,7 @@ public class MemberDashboardFormController {
     private Member loggedInMember;
     private List<CartItem> cartItems;
 
-    Stage dashboard = CreateStage.createMemberDashboard();
-    Stage browseBook = CreateStage.createBrowseBook();
-    Stage myRentals = CreateStage.createMyRentals();
-    Stage myProfile = CreateStage.createMyProfile();
-    Stage memberCart = CreateStage.createMemberCart();
+    Stage memberStage = CreateStage.createMemberStage();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
@@ -82,7 +78,6 @@ public class MemberDashboardFormController {
         this.loggedInMember = member;
         setLables(loggedInMember);
         loadActiveRentals(loggedInMember.getMemberId());
-
     }
 
     private void setLables(Member loggedInMember) {
@@ -134,13 +129,13 @@ public class MemberDashboardFormController {
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/browse_book.fxml"));
-            browseBook.setScene(new Scene(loader.load()));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_browse_book.fxml"));
+            memberStage.setScene(new Scene(loader.load()));
             BrowseBookFormController controller = loader.getController();
             controller.setMember(loggedInMember);
-            browseBook.show();
+            memberStage.show();
 
-            dashboard.close();
+
 
 
         } catch (IOException e) {
@@ -152,13 +147,13 @@ public class MemberDashboardFormController {
     void btnCartOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
-            memberCart.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberCartFormController controller=loader.getController();
             controller.setMember(loggedInMember);
             controller.setCart(cartItems);
-            memberCart.show();
+            memberStage.show();
 
-            dashboard.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -174,13 +169,13 @@ public class MemberDashboardFormController {
     void btnMyProfileOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_profile.fxml"));
-            myProfile.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MyProfileFormController controller = loader.getController();
             controller.setMember(loggedInMember);
             System.out.println(loggedInMember);
-            myProfile.show();
+            memberStage.show();
 
-            dashboard.close();
+
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -193,13 +188,12 @@ public class MemberDashboardFormController {
     void btnMyRentalsOnAction(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
-            myRentals.setScene(new Scene(loader.load()));
+            memberStage.setScene(new Scene(loader.load()));
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(loggedInMember);
             System.out.println(loggedInMember);
-            myRentals.show();
+            memberStage.show();
 
-            dashboard.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
