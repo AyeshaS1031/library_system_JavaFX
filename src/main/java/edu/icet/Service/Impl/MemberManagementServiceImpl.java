@@ -40,7 +40,7 @@ public class MemberManagementServiceImpl implements MemberManagementService {
 
     @Override
     public int getTotalMemberCount() {
-        ObservableList<Member> memberList = memberRepository.getAllMembers();
+        List<Member> memberList = memberRepository.getAllMembers();
         return memberList.size();
     }
 }

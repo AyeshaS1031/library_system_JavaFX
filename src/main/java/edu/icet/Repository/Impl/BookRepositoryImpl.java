@@ -94,4 +94,15 @@ public class BookRepositoryImpl implements BookRepository {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public void deleteBook(int bookId) {
+        try {
+            PreparedStatement pstm = DBConnection.getInstance().getConnection().prepareStatement("DELETE FROM book WHERE book_id=?;");
+            pstm.setObject(1,bookId);
+            pstm.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

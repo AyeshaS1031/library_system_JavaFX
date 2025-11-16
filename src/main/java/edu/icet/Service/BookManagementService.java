@@ -14,4 +14,6 @@ public interface BookManagementService {
     List <Book> searchBookByCategory(String category);
 
     int getTotalBookCount();
+
+    void deleteBook(int bookId);
 }

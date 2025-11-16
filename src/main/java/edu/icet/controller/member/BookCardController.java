@@ -1,14 +1,9 @@
 package edu.icet.controller.member;
 
-import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
-import com.google.zxing.client.j2se.MatrixToImageWriter;
-import com.google.zxing.common.BitMatrix;
-import com.google.zxing.qrcode.QRCodeWriter;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.model.Book;
 import edu.icet.model.CartItem;
-import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -46,6 +41,12 @@ public class BookCardController {
     BrowseBookFormController browseBookFormController;
 
     private Book book;
+    private static Image QRCode;
+
+    public static void setQrCode(Image QR) {
+        QRCode  = QR;
+
+    }
 
     public void setBook(Book book) {
         this.book = book;
@@ -74,7 +75,7 @@ public class BookCardController {
     @FXML
     void btnViewDetailsOnAction(ActionEvent event) {
         if (book != null){
-            generateQRCode(book);
+            generateQRCode(book,QRCode);
         }else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("No QR is assigned to this book");
@@ -82,16 +83,16 @@ public class BookCardController {
         }
 
     }
-    public void generateQRCode(Book book){
-        String data = "Title: " + book.getTitle() + "\n"
-                + "Author: " + book.getAuthor() + "\n"
-                + "Category: " + book.getCategory();
+    public void generateQRCode(Book book, Image QRCode){
+//        String data = "Title: " + book.getTitle() + "\n"
+//                + "Author: " + book.getAuthor() + "\n"
+//                + "Category: " + book.getCategory();
 
-        try {
-            BitMatrix bitMatrix = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 200, 200);
+//        try {
+//            BitMatrix bitMatrix = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 200, 200);
 
-            Image QR = SwingFXUtils.toFXImage(MatrixToImageWriter.toBufferedImage(bitMatrix), null);
-            VBox vBox = new VBox(new ImageView(QR));
+//            Image QR = SwingFXUtils.toFXImage(MatrixToImageWriter.toBufferedImage(bitMatrix), null);
+            VBox vBox = new VBox(new ImageView(QRCode));
             vBox.setAlignment(Pos.CENTER);
 
             Stage qrStage = new Stage();
@@ -99,9 +100,9 @@ public class BookCardController {
             qrStage.show();
             qrStage.setTitle("QR Code - " + book.getTitle());
             qrStage.setResizable(false);
-        } catch (WriterException e) {
-            throw new RuntimeException(e);
-        }
+//        } catch (WriterException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     public void setBrowseBookController(BrowseBookFormController browseBookFormController) {

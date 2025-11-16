@@ -7,14 +7,18 @@ import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
 import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.Stage.CreateStage;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import javax.naming.spi.InitialContextFactory;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -59,19 +63,19 @@ public class AdminDashboardFormController implements Initializable {
     @FXML
     private VBox vBoxRecentActivity;
 
-
     BookManagementService bookManagementService = new BookManagementServiceImpl();
 
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
 
+    Stage stage = CreateStage.createAdminStage();
+
     private void setLabels(){
 
         lblTotalBooks.setText(String.valueOf(bookManagementService.getTotalBookCount()));
         lblTotalMembers.setText(String.valueOf(memberManagementService.getTotalMemberCount()));
         lblTotalActiveRentals.setText(String.valueOf(rentalManagementService.getTotalActiveRentalCount()));
-        lblTotalMembers.setText(String.valueOf(rentalManagementService.getTotalActiveRentalCount()));
         lblTotalOverDues.setText(String.valueOf(rentalManagementService.getOverDueCount()));
     }
 
@@ -87,11 +91,23 @@ public class AdminDashboardFormController implements Initializable {
 
     @FXML
     void btnManageBooksOnAction(ActionEvent event) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_manage_books.fxml"));
+        try {
+           stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_books.fxml")))); ;
+           stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     @FXML
     void btnManageMembersOnAction(ActionEvent event) {
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_members.fxml")))); ;
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
@@ -122,5 +138,6 @@ public class AdminDashboardFormController implements Initializable {
     }
 
     private void displayRecentActivity() {
+
     }
 }

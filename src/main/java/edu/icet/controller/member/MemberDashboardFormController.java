@@ -80,7 +80,12 @@ public class MemberDashboardFormController {
 
     public void setMember(Member member) {
         this.loggedInMember = member;
+        setLables(loggedInMember);
+        loadActiveRentals(loggedInMember.getMemberId());
 
+    }
+
+    private void setLables(Member loggedInMember) {
         if (loggedInMember != null) {
             lblMemberName.setText(loggedInMember.getName());
 
@@ -90,8 +95,6 @@ public class MemberDashboardFormController {
             lblMemberSinceDate.setText(String.valueOf(loggedInMember.getMembershipDate()));
             lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiryDate()));
             checkMembershipStatus();
-
-            loadActiveRentals(member.getMemberId());
         }
     }
 
@@ -231,9 +234,17 @@ public class MemberDashboardFormController {
         title.setLayoutX(20);
         title.setLayoutY(20);
 
-        Label dueDate = new Label("Due: " + activeRental.getDueDate());
-        dueDate.setLayoutX(20);
-        dueDate.setLayoutY(50);
+        Label dueDate;
+        if(LocalDate.now().isAfter(activeRental.getDueDate())) {
+            dueDate = new Label("Overdue: " + activeRental.getDueDate());
+            dueDate.setStyle("-fx-text-fill: #ff0000 ; -fx-font-weight: bold;");
+            dueDate.setLayoutX(20);
+            dueDate.setLayoutY(50);
+        }else{
+            dueDate = new Label("Due: " + activeRental.getDueDate());
+            dueDate.setLayoutX(20);
+            dueDate.setLayoutY(50);
+        }
 
         Label status = new Label(String.valueOf(activeRental.getStatus()));
         status.setLayoutX(400);

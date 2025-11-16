@@ -45,7 +45,7 @@ public class RentalRepositoryImpl implements RentalRepository {
     }
 
     @Override
-    public ObservableList<ActiveRental> ActiveRentalsById(int memberId) {
+    public ObservableList<ActiveRental> activeRentalsById(int memberId) {
         ObservableList< ActiveRental > activeRentals = FXCollections.observableArrayList();
         String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
                 "        FROM rental" +
@@ -113,17 +113,22 @@ public class RentalRepositoryImpl implements RentalRepository {
         try {
             PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement("SELECT * FROM rental WHERE status = 'ACTIVE';");
             ResultSet resultSet = preparedStatement.executeQuery();
-            allActiveRentals.add(new Rental(
+            while(resultSet.next()){
+                Date date = resultSet.getDate("return_date");
+                LocalDate returnDate = (date != null) ? date.toLocalDate(): null;
 
-                    resultSet.getInt("rental_id"),
-                    resultSet.getInt("member_id"),
-                    resultSet.getInt("book_id"),
-                    resultSet.getDate("issue_date").toLocalDate(),
-                    resultSet.getDate("due_date").toLocalDate(),
-                    resultSet.getDate("return_date").toLocalDate(),
-                    resultSet.getDouble("fine"),
-                    RentalStatus.valueOf(resultSet.getString("status"))
-            ));
+                allActiveRentals.add(new Rental(
+                        resultSet.getInt("rental_id"),
+                        resultSet.getInt("member_id"),
+                        resultSet.getInt("book_id"),
+                        resultSet.getDate("issue_date").toLocalDate(),
+                        resultSet.getDate("due_date").toLocalDate(),
+                        returnDate,
+                        resultSet.getDouble("fine"),
+                        RentalStatus.valueOf(resultSet.getString("status"))
+                ));
+            }
+
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

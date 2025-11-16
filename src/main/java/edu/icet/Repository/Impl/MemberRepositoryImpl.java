@@ -14,7 +14,6 @@ import java.util.List;
 
 public class MemberRepositoryImpl implements MemberRepository {
 
-    ObservableList <Member> memberList = FXCollections.observableArrayList();
     @Override
     public Member searchByID(String memberID) {
         try {
@@ -94,9 +93,22 @@ public class MemberRepositoryImpl implements MemberRepository {
     }
 
     @Override
-    public ObservableList <Member> getAllMembers() {
+    public List<Member> getAllMembers() {
+        List <Member> memberList = FXCollections.observableArrayList();
+
         try {
-            DBConnection.getInstance().getConnection().prepareStatement("SELECT * FROM ");
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement("SELECT * FROM member;");
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while(resultSet.next()){
+                memberList.add( new Member(resultSet.getInt("member_id"),
+                        resultSet.getString("name"),
+                        resultSet.getString("email"),
+                        resultSet.getString("phone"),
+                        resultSet.getString("address"),
+                        resultSet.getString("password"),
+                        resultSet.getDate("membership_date").toLocalDate(),
+                        resultSet.getDate("membership_expiry").toLocalDate()));
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

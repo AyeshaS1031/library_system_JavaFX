@@ -3,7 +3,8 @@ package edu.icet.Stage;
 import javafx.stage.Stage;
 
 public class CreateStage {
-    private static Stage adminDashboard;
+
+    private static Stage adminStage;
     private static Stage memberDashboard;
     private static Stage browseBook;
     private static Stage memberCart;
@@ -12,8 +13,8 @@ public class CreateStage {
 
 
 
-    public static Stage createAdminDashboard(){
-        return adminDashboard == null? adminDashboard=new Stage():adminDashboard;
+    public static Stage createAdminStage(){
+        return adminStage == null? adminStage=new Stage():adminStage;
     }
 
     public static Stage createMemberDashboard() {

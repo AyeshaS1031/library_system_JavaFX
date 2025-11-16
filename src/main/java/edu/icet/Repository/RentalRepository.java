@@ -14,7 +14,7 @@ public interface RentalRepository {
 
     int countRentalsByID(int memberId);
 
-    List<ActiveRental> ActiveRentalsById(int memberId);
+    List<ActiveRental> activeRentalsById(int memberId);
 
     ObservableList<RentalTable> getAllRentals(int memberId);
 

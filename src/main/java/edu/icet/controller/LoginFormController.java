@@ -37,7 +37,7 @@ public class LoginFormController implements Initializable {
     @FXML
     private TextField txtPassword;
 
-    Stage adminDashboard = CreateStage.createAdminDashboard();
+    Stage adminDashboard = CreateStage.createAdminStage();
     Stage memberDashboard = CreateStage.createMemberDashboard();
 
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();

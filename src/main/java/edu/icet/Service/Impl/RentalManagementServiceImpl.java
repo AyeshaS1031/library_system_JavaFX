@@ -26,7 +26,7 @@ public class RentalManagementServiceImpl implements RentalManagementService {
 
     @Override
     public List<ActiveRental> getActiveRentalsByMemberId(int memberId) {
-        return rentalRepository.ActiveRentalsById(memberId);
+        return rentalRepository.activeRentalsById(memberId);
     }
 
     @Override
@@ -36,14 +36,13 @@ public class RentalManagementServiceImpl implements RentalManagementService {
 
     @Override
     public int getTotalActiveRentalCount() {
-        ObservableList<Rental> ActiveRentalList = rentalRepository.getAllActiveRentals();
+        List<Rental> ActiveRentalList = rentalRepository.getAllActiveRentals();
         return ActiveRentalList.size();
     }
 
     @Override
     public int getOverDueCount(){
         LocalDate today = LocalDate.now();
-
         return rentalRepository.getOverDueRentalsCount(today);
     }
 }

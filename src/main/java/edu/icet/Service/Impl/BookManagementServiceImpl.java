@@ -42,4 +42,9 @@ public class BookManagementServiceImpl implements BookManagementService {
         List<Book> allBooks = bookRepository.getAllBooks();
         return allBooks.size();
     }
+
+    @Override
+    public void deleteBook(int bookId) {
+        bookRepository.deleteBook(bookId);
+    }
 }

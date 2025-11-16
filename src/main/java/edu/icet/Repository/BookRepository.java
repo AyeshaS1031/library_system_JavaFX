@@ -13,4 +13,6 @@ public interface BookRepository {
     Book getBookByTitle(String title);
 
     Book getBookByCategory(String category);
+
+    void deleteBook(int bookId);
 }

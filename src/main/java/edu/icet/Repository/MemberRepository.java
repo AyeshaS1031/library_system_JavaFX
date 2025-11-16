@@ -1,7 +1,6 @@
 package edu.icet.Repository;
 
 import edu.icet.model.Member;
-import javafx.collections.ObservableList;
 
 import java.util.List;
 
@@ -17,5 +16,5 @@ public interface MemberRepository {
 
     boolean updateAddress(int memberId, String address);
 
-    ObservableList<Member> getAllMembers();
+    List<Member> getAllMembers();
 }

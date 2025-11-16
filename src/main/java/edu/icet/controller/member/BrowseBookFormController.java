@@ -194,6 +194,7 @@ public class BrowseBookFormController implements Initializable {
         categories.add("Dystopian");
         categories.add("Classic");
         categories.add("Romance");
+        cmboCategory.setItems(categories);
 
         gridPaneBook.getChildren().clear();
         displayBooks(allbooks);
@@ -221,7 +222,7 @@ public class BrowseBookFormController implements Initializable {
                 bookCardController.setBook(book);
 
                 bookCardController.setBrowseBookController(this);
-                System.out.println(this);
+
 
                 gridPaneBook.add(card, column, row);
 
