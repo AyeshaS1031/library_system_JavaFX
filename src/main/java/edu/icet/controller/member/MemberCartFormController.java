@@ -56,10 +56,12 @@ public class MemberCartFormController {
 
     Stage memberDashboard = CreateStage.createMemberDashboard();
     Stage browseBook = CreateStage.createBrowseBook();
-    Stage myProfile = CreateStage.createMyProfile();
     Stage myRentals = CreateStage.createMyRentals();
+    Stage myProfile = CreateStage.createMyProfile();
+    Stage memberCart = CreateStage.createMemberCart();
 
     private List<CartItem> rentalRequest;
+
     private List<CartItem> booksInCart;
     private  Member member;
 
@@ -169,12 +171,14 @@ public class MemberCartFormController {
     @FXML
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
             memberDashboard.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(booksInCart);
             memberDashboard.show();
+
+            memberCart.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -189,6 +193,9 @@ public class MemberCartFormController {
             BrowseBookFormController controller = loader.getController();
             controller.setMember(member);
             browseBook.show();
+
+            memberCart.close();
+
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -210,6 +217,8 @@ public class MemberCartFormController {
             MyProfileFormController controller = loader.getController();
             controller.setMember(member);
             myProfile.show();
+
+            memberCart.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -224,6 +233,8 @@ public class MemberCartFormController {
             controller.setMember(member);
             controller.setCart(booksInCart);
             myRentals.show();
+
+            memberCart.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

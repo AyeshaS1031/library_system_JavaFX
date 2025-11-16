@@ -11,5 +11,7 @@ public interface BookManagementService {
 
     Book searchBookByTitle(String text);
 
-    Book searchBookByCategory(String category);
+    List <Book> searchBookByCategory(String category);
+
+    int getTotalBookCount();
 }

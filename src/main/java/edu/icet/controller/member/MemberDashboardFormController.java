@@ -69,6 +69,7 @@ public class MemberDashboardFormController {
     private Member loggedInMember;
     private List<CartItem> cartItems;
 
+    Stage dashboard = CreateStage.createMemberDashboard();
     Stage browseBook = CreateStage.createBrowseBook();
     Stage myRentals = CreateStage.createMyRentals();
     Stage myProfile = CreateStage.createMyProfile();
@@ -136,6 +137,9 @@ public class MemberDashboardFormController {
             controller.setMember(loggedInMember);
             browseBook.show();
 
+            dashboard.close();
+
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -150,6 +154,8 @@ public class MemberDashboardFormController {
             controller.setMember(loggedInMember);
             controller.setCart(cartItems);
             memberCart.show();
+
+            dashboard.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -170,6 +176,9 @@ public class MemberDashboardFormController {
             controller.setMember(loggedInMember);
             System.out.println(loggedInMember);
             myProfile.show();
+
+            dashboard.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -186,6 +195,8 @@ public class MemberDashboardFormController {
             controller.setMember(loggedInMember);
             System.out.println(loggedInMember);
             myRentals.show();
+
+            dashboard.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

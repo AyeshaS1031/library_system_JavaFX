@@ -44,7 +44,6 @@ public class LoginFormController implements Initializable {
 
 
 
-
     @FXML
     void btnLoginOnAction(ActionEvent event) {
         String role = checkRole();
@@ -56,13 +55,13 @@ public class LoginFormController implements Initializable {
             return;
         }
         try {
-            if (role.equals("Admin")) {
+            if (role.equals("Admin") ) {
 
-                adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Admin_dashboard.fxml"))));
+                adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_dashboard.fxml"))));
                 adminDashboard.show();
 
-            } else if (role.equals("Member")) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            } else if (role.equals("Member") ) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
                 Scene scene = new Scene(loader.load());
                 MemberDashboardFormController memberDB = loader.getController();
 
@@ -71,13 +70,17 @@ public class LoginFormController implements Initializable {
 
                 memberDashboard.setScene(scene);
                 memberDashboard.show();
+
             }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
+
     }
-    public String checkRole(){ // add hashed password and memberID checking later
+    public String checkRole(){ //add hashed password and memberID checking later
+
         if (cmboRole.getValue().equals("Admin")) {
             return "Admin";
         }else if(cmboRole.getValue().equals("Member")){

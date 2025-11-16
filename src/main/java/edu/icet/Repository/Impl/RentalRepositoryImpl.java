@@ -3,6 +3,7 @@ package edu.icet.Repository.Impl;
 import edu.icet.Repository.RentalRepository;
 import edu.icet.db.DBConnection;
 import edu.icet.model.ActiveRental;
+import edu.icet.model.Rental;
 import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
 import javafx.collections.FXCollections;
@@ -10,12 +11,10 @@ import javafx.collections.ObservableList;
 
 import java.sql.*;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 public class RentalRepositoryImpl implements RentalRepository {
 
-    ObservableList<RentalTable> rentals = FXCollections.observableArrayList();
+
     @Override
     public int countRentalsByStatus(int memberId, RentalStatus rentalStatus) {
         try {
@@ -46,8 +45,8 @@ public class RentalRepositoryImpl implements RentalRepository {
     }
 
     @Override
-    public List<ActiveRental> ActiveRentalsById(int memberId) {
-        List< ActiveRental > rentals = new ArrayList<>();
+    public ObservableList<ActiveRental> ActiveRentalsById(int memberId) {
+        ObservableList< ActiveRental > activeRentals = FXCollections.observableArrayList();
         String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
                 "        FROM rental" +
                 "        JOIN book ON rental.book_id = book.book_id" +
@@ -58,7 +57,7 @@ public class RentalRepositoryImpl implements RentalRepository {
             preparedStatement.setObject(1,memberId);
             ResultSet resultSet = preparedStatement.executeQuery();
             while(resultSet.next()){
-                rentals.add(new ActiveRental(
+                activeRentals.add(new ActiveRental(
                         resultSet.getInt("rental_id"),
                         resultSet.getInt("book_id"),
                         resultSet.getString("title"),
@@ -67,7 +66,7 @@ public class RentalRepositoryImpl implements RentalRepository {
                         RentalStatus.valueOf(resultSet.getString("status"))
                 ));
             }
-            return rentals;
+            return activeRentals;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -76,6 +75,8 @@ public class RentalRepositoryImpl implements RentalRepository {
 
     @Override
     public ObservableList<RentalTable> getAllRentals(int memberId) {
+        ObservableList<RentalTable> rentals = FXCollections.observableArrayList();
+
         String sql=("SELECT rental.rental_id, rental.member_id ,rental.book_id, rental.issue_date, rental.due_date, rental.return_date, rental.status, book.title" +
                 "        FROM rental" +
                 "        JOIN book ON rental.book_id = book.book_id" +
@@ -104,5 +105,44 @@ public class RentalRepositoryImpl implements RentalRepository {
             throw new RuntimeException(e);
         }
         return rentals;
+    }
+
+    @Override
+    public ObservableList<Rental> getAllActiveRentals() {
+        ObservableList<Rental> allActiveRentals = FXCollections.observableArrayList();
+        try {
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement("SELECT * FROM rental WHERE status = 'ACTIVE';");
+            ResultSet resultSet = preparedStatement.executeQuery();
+            allActiveRentals.add(new Rental(
+
+                    resultSet.getInt("rental_id"),
+                    resultSet.getInt("member_id"),
+                    resultSet.getInt("book_id"),
+                    resultSet.getDate("issue_date").toLocalDate(),
+                    resultSet.getDate("due_date").toLocalDate(),
+                    resultSet.getDate("return_date").toLocalDate(),
+                    resultSet.getDouble("fine"),
+                    RentalStatus.valueOf(resultSet.getString("status"))
+            ));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return allActiveRentals;
+    }
+
+    @Override
+    public int getOverDueRentalsCount(LocalDate today) {
+        String sql = "SELECT COUNT(*) FROM rental WHERE due_date < ? AND return_date IS NULL AND status = 'ACTIVE' ;";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,today);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            resultSet.next();
+            return resultSet.getInt(1);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

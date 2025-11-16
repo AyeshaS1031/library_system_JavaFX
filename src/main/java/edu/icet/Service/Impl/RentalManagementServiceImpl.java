@@ -4,10 +4,12 @@ import edu.icet.Repository.Impl.RentalRepositoryImpl;
 import edu.icet.Repository.RentalRepository;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.model.ActiveRental;
+import edu.icet.model.Rental;
 import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
 import javafx.collections.ObservableList;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class RentalManagementServiceImpl implements RentalManagementService {
@@ -30,5 +32,18 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     @Override
     public ObservableList<RentalTable> getAllRentals(int memberId) {
         return rentalRepository.getAllRentals(memberId);
+    }
+
+    @Override
+    public int getTotalActiveRentalCount() {
+        ObservableList<Rental> ActiveRentalList = rentalRepository.getAllActiveRentals();
+        return ActiveRentalList.size();
+    }
+
+    @Override
+    public int getOverDueCount(){
+        LocalDate today = LocalDate.now();
+
+        return rentalRepository.getOverDueRentalsCount(today);
     }
 }

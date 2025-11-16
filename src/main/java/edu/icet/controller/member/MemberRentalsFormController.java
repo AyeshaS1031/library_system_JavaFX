@@ -36,9 +36,10 @@ public class MemberRentalsFormController implements Initializable {
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
     Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage memberCart = CreateStage.createMemberCart();
-    Stage myProfile = CreateStage.createMyProfile();
     Stage browseBook = CreateStage.createBrowseBook();
+    Stage myRentals = CreateStage.createMyRentals();
+    Stage myProfile = CreateStage.createMyProfile();
+    Stage memberCart = CreateStage.createMemberCart();
 
     @FXML
     private JFXButton btnMemberDashboard;
@@ -97,12 +98,14 @@ public class MemberRentalsFormController implements Initializable {
     @FXML
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
             memberDashboard.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
             memberDashboard.show();
+
+            myRentals.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -116,6 +119,7 @@ public class MemberRentalsFormController implements Initializable {
             BrowseBookFormController controller = loader.getController();
             controller.setMember(member);
             browseBook.show();
+            myRentals.close();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -131,6 +135,8 @@ public class MemberRentalsFormController implements Initializable {
             controller.setMember(member);
             controller.setCart(cartItems);
             memberCart.show();
+
+            myRentals.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -150,6 +156,8 @@ public class MemberRentalsFormController implements Initializable {
             controller.setMember(member);
             controller.setCart(cartItems);
             myProfile.show();
+            myRentals.close();
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

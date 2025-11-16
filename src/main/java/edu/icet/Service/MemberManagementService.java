@@ -12,4 +12,6 @@ public interface MemberManagementService {
     boolean updatePassword(String password, int memberId);
 
     boolean updateAddressDetails(int memberId, String address);
+
+    int getTotalMemberCount();
 }

@@ -3,13 +3,18 @@ package edu.icet.Repository.Impl;
 import edu.icet.Repository.MemberRepository;
 import edu.icet.db.DBConnection;
 import edu.icet.model.Member;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 public class MemberRepositoryImpl implements MemberRepository {
+
+    ObservableList <Member> memberList = FXCollections.observableArrayList();
     @Override
     public Member searchByID(String memberID) {
         try {
@@ -86,5 +91,15 @@ public class MemberRepositoryImpl implements MemberRepository {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public ObservableList <Member> getAllMembers() {
+        try {
+            DBConnection.getInstance().getConnection().prepareStatement("SELECT * FROM ");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return memberList;
     }
 }

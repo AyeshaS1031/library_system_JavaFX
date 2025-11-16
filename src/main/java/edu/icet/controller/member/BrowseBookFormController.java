@@ -31,6 +31,8 @@ import java.util.ResourceBundle;
 
 public class BrowseBookFormController implements Initializable {
 
+    BookManagementService bookManagementService = new BookManagementServiceImpl();
+
     @FXML
     private JFXButton btnCart;
 
@@ -58,24 +60,28 @@ public class BrowseBookFormController implements Initializable {
     @FXML
     private Label lblCartCount;
 
+
+    @FXML
+    private JFXTextField txtSearchField;
+
+
+    Stage memberDashboard = CreateStage.createMemberDashboard();
+    Stage browseBook = CreateStage.createBrowseBook();
+    Stage myRentals = CreateStage.createMyRentals();
+    Stage myProfile = CreateStage.createMyProfile();
+    Stage memberCart = CreateStage.createMemberCart();
+
+    List<CartItem> cartItems = new ArrayList<>();
+
+
+    List<Book> allbooks = bookManagementService.getAllBooks();
+
+
     private Member member;
 
     public void setMember(Member loggedInMember) {
         this.member=loggedInMember;
     }
-
-    @FXML
-    private JFXTextField txtSearchField;
-    Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage memberCart = CreateStage.createMemberCart();
-    Stage myProfile = CreateStage.createMyProfile();
-    Stage myRentals = CreateStage.createMyRentals();
-
-    List<CartItem> cartItems = new ArrayList<>();
-
-    BookManagementService bookManagementService = new BookManagementServiceImpl();
-
-
 
     public void addCartItems(CartItem cartItem) {
         if (cartItems.size() >= 3) {
@@ -106,6 +112,8 @@ public class BrowseBookFormController implements Initializable {
             controller.setMember(member);
             controller.setCart(cartItems);
             memberCart.show();
+
+            browseBook.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -116,12 +124,14 @@ public class BrowseBookFormController implements Initializable {
     @FXML
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader=new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            FXMLLoader loader=new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
             memberDashboard.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller =loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
             memberDashboard.show();
+
+            browseBook.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -135,6 +145,8 @@ public class BrowseBookFormController implements Initializable {
             MyProfileFormController controller = loader.getController();
             controller.setMember(member);
             myProfile.show();
+
+            browseBook.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -148,6 +160,8 @@ public class BrowseBookFormController implements Initializable {
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(member);
             myRentals.show();
+
+            browseBook.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -182,11 +196,14 @@ public class BrowseBookFormController implements Initializable {
         categories.add("Romance");
 
         gridPaneBook.getChildren().clear();
-        displayBooks();
+        displayBooks(allbooks);
     }
-    private void displayBooks(){
+
+
+
+    private void displayBooks(List<Book> books){
         gridPaneBook.getChildren().clear();
-        List<Book> books = bookManagementService.getAllBooks();
+
         int column = 0;
         int row = 0;
 
@@ -220,7 +237,8 @@ public class BrowseBookFormController implements Initializable {
     }
     @FXML
     void cmboCategoryOnAction(ActionEvent event) {
-        Book book =bookManagementService.searchBookByCategory(String.valueOf(cmboCategory.getValue()));
+         List <Book> books = bookManagementService.searchBookByCategory(String.valueOf(cmboCategory.getValue()));
+         displayBooks(books);
     }
 
     @FXML

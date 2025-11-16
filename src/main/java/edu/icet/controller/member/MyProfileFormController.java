@@ -96,9 +96,10 @@ public class MyProfileFormController {
     private JFXTextField txtStreetAdrs;
 
     Stage memberDashboard = CreateStage.createMemberDashboard();
-    Stage memberCart = CreateStage.createMemberCart();
     Stage browseBook = CreateStage.createBrowseBook();
     Stage myRentals = CreateStage.createMyRentals();
+    Stage myProfile = CreateStage.createMyProfile();
+    Stage memberCart = CreateStage.createMemberCart();
 
     @FXML
     void btnBrowseBookOnAction(ActionEvent event) {
@@ -108,6 +109,8 @@ public class MyProfileFormController {
             BrowseBookFormController controller = loader.getController();
             controller.setMember(member);
             browseBook.show();
+
+            myProfile.close();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -123,6 +126,8 @@ public class MyProfileFormController {
             controller.setMember(member);
             controller.setCart(cartItems);
             memberCart.show();
+
+            myProfile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -135,12 +140,14 @@ public class MyProfileFormController {
     @FXML
     void btnMemberDashboardOnAction(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Member_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
             memberDashboard.setScene(new Scene(loader.load()));
             MemberDashboardFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
             memberDashboard.show();
+
+            myProfile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -154,6 +161,8 @@ public class MyProfileFormController {
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(member);
             myRentals.show();
+
+            myProfile.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

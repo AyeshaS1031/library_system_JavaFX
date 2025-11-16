@@ -4,6 +4,9 @@ import edu.icet.Repository.Impl.MemberRepositoryImpl;
 import edu.icet.Repository.MemberRepository;
 import edu.icet.Service.MemberManagementService;
 import edu.icet.model.Member;
+import javafx.collections.ObservableList;
+
+import java.util.List;
 
 public class MemberManagementServiceImpl implements MemberManagementService {
 
@@ -33,5 +36,11 @@ public class MemberManagementServiceImpl implements MemberManagementService {
     @Override
     public boolean updateAddressDetails(int memberId, String address) {
         return memberRepository.updateAddress(memberId,address);
+    }
+
+    @Override
+    public int getTotalMemberCount() {
+        ObservableList<Member> memberList = memberRepository.getAllMembers();
+        return memberList.size();
     }
 }
