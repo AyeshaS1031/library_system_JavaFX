@@ -1,6 +1,9 @@
 package edu.icet.Service;
 
 import edu.icet.model.Member;
+import javafx.collections.ObservableList;
+
+import java.sql.SQLException;
 
 public interface MemberManagementService {
     Member searchMember(String MemberID);
@@ -13,5 +16,7 @@ public interface MemberManagementService {
 
     boolean updateAddressDetails(int memberId, String address);
 
-    int getTotalMemberCount();
+    int getTotalMemberCount() ;
+
+    ObservableList<Member> getAllMembers() ;
 }

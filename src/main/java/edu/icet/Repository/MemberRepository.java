@@ -1,7 +1,9 @@
 package edu.icet.Repository;
 
 import edu.icet.model.Member;
+import javafx.collections.ObservableList;
 
+import java.sql.ResultSet;
 import java.util.List;
 
 
@@ -16,5 +18,5 @@ public interface MemberRepository {
 
     boolean updateAddress(int memberId, String address);
 
-    List<Member> getAllMembers();
+    ResultSet getAllMembers();
 }
