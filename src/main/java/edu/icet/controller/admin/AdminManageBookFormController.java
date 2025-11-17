@@ -68,7 +68,12 @@ public class AdminManageBookFormController implements Initializable {
     @FXML
     void btnAddBookOnAction(ActionEvent event) {
         try {
-            popUpStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_addbbook.fxml"))));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_addbbook.fxml"));
+            popUpStage.setScene(new Scene(loader.load()));
+
+            AdminAddBookFormController controller = loader.getController();
+            controller.setController(this);
+
             popUpStage.centerOnScreen();
             popUpStage.show();
         } catch (IOException e) {
@@ -90,12 +95,17 @@ public class AdminManageBookFormController implements Initializable {
     @FXML
     void btnIssueBooksOnAction(ActionEvent event) {
         try {
-            popUpStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_issue_book.fxml"))));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
+            popUpStage.setScene(new Scene(loader.load()));
+
+            AdminIssueBookFormController controller = loader.getController();
+            controller.setController(this);
+
+            popUpStage.centerOnScreen();
+            popUpStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        popUpStage.centerOnScreen();
-        popUpStage.show();
     }
 
     @FXML
@@ -152,6 +162,10 @@ public class AdminManageBookFormController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        loadBooks();
+    }
+
+    public void loadBooks() {
         List<Book> bookList = bookManagementService.getAllBooks();
         gridPaneBook.getChildren().clear();
         displayBooks(bookList);
@@ -175,6 +189,7 @@ public class AdminManageBookFormController implements Initializable {
 
                 AdminBookCardController bookCardController = loader.getController();
                 bookCardController.setBook(book);
+                bookCardController.setManageBookController(this);
 
                 gridPaneBook.add(card, column, row);
 

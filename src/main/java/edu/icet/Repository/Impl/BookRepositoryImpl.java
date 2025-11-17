@@ -96,11 +96,11 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public void deleteBook(int bookId) {
+    public boolean deleteBook(int bookId) {
         try {
             PreparedStatement pstm = DBConnection.getInstance().getConnection().prepareStatement("DELETE FROM book WHERE book_id=?;");
             pstm.setObject(1,bookId);
-            pstm.executeUpdate();
+            return pstm.executeUpdate()>0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -108,11 +108,40 @@ public class BookRepositoryImpl implements BookRepository {
 
     @Override
     public boolean updateAvailableQty(int bookID) {
-        String sql = "UPDATE books SET available_quantity = available_quantity - 1 WHERE book_id = ?;";
+        String sql = "UPDATE book SET available_quantity = available_quantity - 1 WHERE book_id = ?;";
         try {
             PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
             preparedStatement.setObject(1,bookID);
             return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Boolean addBook(String title, String author, String category, String qty) {
+        String sql = "INSERT INTO book(title,author,category,quantity,available_quantity) VALUES (?,?,?,?,?);";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,title);
+            preparedStatement.setObject(2,author);
+            preparedStatement.setObject(3,category);
+            preparedStatement.setObject(4,qty);
+            preparedStatement.setObject(5,qty);
+            return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public int getLastBookId() {
+        String sql = "SELECT book_id FROM book ORDER BY book_id DESC LIMIT 1";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            resultSet.next();
+            return resultSet.getInt(1);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

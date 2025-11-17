@@ -55,4 +55,9 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     public boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus) {
         return rentalRepository.addRentalRecord(memberID,bookID,dueDate,issueDate,rentalStatus);
     }
+
+    @Override
+    public Boolean getBookRentalStatus(int bookId) {
+        return rentalRepository.getBookRentalStatus(bookId);
+    }
 }

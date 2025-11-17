@@ -133,6 +133,11 @@
                                  </font>
                               </Label>
                               <VBox fx:id="vBoxRecentActivity" layoutX="220.0" layoutY="319.0" prefHeight="309.0" prefWidth="722.0" />
+                              <JFXButton layoutX="783.0" layoutY="123.0" prefHeight="23.0" prefWidth="75.0" style="-fx-background-color: #e80e0e;" text="Update DB" textFill="WHITE">
+                                 <font>
+                                    <Font name="Arial" size="12.0" />
+                                 </font>
+                              </JFXButton>
                                     </children>
                                 </AnchorPane>
                             </content>

@@ -138,7 +138,7 @@ public class RentalRepositoryImpl implements RentalRepository {
 
     @Override
     public int getOverDueRentalsCount(LocalDate today) {
-        String sql = "SELECT COUNT(*) FROM rental WHERE due_date < ? AND return_date IS NULL AND status = 'ACTIVE' ;";
+        String sql = "SELECT COUNT(*) FROM rental WHERE due_date <= ? AND return_date IS NULL AND status = 'OVERDUE' ;";
         try {
             PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
             preparedStatement.setObject(1,today);
@@ -174,11 +174,28 @@ public class RentalRepositoryImpl implements RentalRepository {
             preparedStatement.setObject(2,bookID);
             preparedStatement.setObject(3,issueDate);
             preparedStatement.setObject(4,dueDate);
-            preparedStatement.setObject(5,rentalStatus);
+            preparedStatement.setObject(5,rentalStatus.name());
 
             return preparedStatement.executeUpdate()>0;
 
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Boolean getBookRentalStatus(int bookId) {
+        String sql = "SELECT COUNT(*) FROM rental WHERE book_id = ? AND return_date IS NULL";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+
+            preparedStatement.setObject(1,bookId);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next() && resultSet.getInt(1) > 0) {
+                return true;
+            }
+            return false;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

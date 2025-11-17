@@ -1,5 +1,6 @@
 package edu.icet.controller.admin;
 
+import com.beust.ah.A;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
@@ -8,9 +9,12 @@ import com.google.zxing.qrcode.QRCodeWriter;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Service.Impl.RentalManagementServiceImpl;
+import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
+import edu.icet.model.Rental;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -26,6 +30,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 
 public class AdminBookCardController {
@@ -37,7 +42,7 @@ public class AdminBookCardController {
     private JFXButton btnRemoveBook;
 
     @FXML
-    private JFXButton btnViewDetails;
+    private JFXButton btnGenerateQR;
 
     @FXML
     private ImageView imgView;
@@ -54,16 +59,23 @@ public class AdminBookCardController {
     @FXML
     private Label lblCategory;
 
+    @FXML
+    private Label lblBookId;
+
     Stage issueBook = CreateStage.createPopUp();
 
     BookManagementService bookManagementService = new BookManagementServiceImpl();
+    RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
 
 
     private Book book;
+    private AdminManageBookFormController manageBookController;
 
     public void setBook(Book book) {
         this.book = book;
 
+
+        lblBookId.setText(String.format("B%03d", book.getBookId()));
         lblBookTitle.setText(book.getTitle());
         lblBookAuthor.setText(book.getAuthor());
         lblAvailability.setText(checkAvailability(book));
@@ -83,12 +95,25 @@ public class AdminBookCardController {
 
     @FXML
     void btnRemoveBookOnAction(ActionEvent event) {
+        int bookId = book.getBookId();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to delete this book?", ButtonType.YES, ButtonType.CANCEL);
         alert.setTitle("Confirm delete");
         Optional<ButtonType> buttonType = alert.showAndWait();
 
         if (buttonType.isPresent() && buttonType.get() == ButtonType.YES) {
-            bookManagementService.deleteBook(book.getBookId());
+            Boolean isActive = rentalManagementService.getBookRentalStatus(bookId);
+            if (isActive){
+                Alert error = new Alert(Alert.AlertType.ERROR);
+                error.setContentText("Book cannot be removed. It's currently on rental!");
+                error.showAndWait();
+            }else {
+                boolean isDeleted = bookManagementService.deleteBook(bookId);
+                if (isDeleted) {
+                    Alert error = new Alert(Alert.AlertType.INFORMATION);
+                    error.setContentText("Book removed from library successfully!");
+                    error.showAndWait();
+                }
+            }
         }
     }
 
@@ -98,8 +123,11 @@ public class AdminBookCardController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
         try {
             issueBook.setScene(new Scene(loader.load()));
-            AdminIssueBookFormController controller = loader.getController();
-            controller.setBook(book);
+            AdminIssueBookFormController cardController = loader.getController();
+            cardController.setBook(book);
+
+            cardController.setController(manageBookController);
+
             issueBook.centerOnScreen();
             issueBook.show();
         } catch (IOException e) {
@@ -108,38 +136,33 @@ public class AdminBookCardController {
     }
 
     @FXML
-    void btnViewDetailsOnAction(ActionEvent event) {
-        if (book != null){
+    void btnGenerateQROnAction(ActionEvent event) {
+        if (book != null) {
             generateQRCode(book);
-        }else{
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setContentText("No QR is assigned to this book");
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("Qr code generated successfully!");
             alert.showAndWait();
         }
     }
 
 
-    public void generateQRCode(Book book){
+    public boolean generateQRCode(Book book){
         String data = "Title: " + book.getTitle() + "\n"
                 + "Author: " + book.getAuthor() + "\n"
                 + "Category: " + book.getCategory();
 
         try {
             BitMatrix bitMatrix = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 200, 200);
-
             Image QR = SwingFXUtils.toFXImage(MatrixToImageWriter.toBufferedImage(bitMatrix), null);
-            VBox vBox = new VBox(new ImageView(QR));
-            vBox.setAlignment(Pos.CENTER);
-
-            Stage qrStage = new Stage();
-            qrStage.setScene(new Scene(vBox, 400, 400));
-            qrStage.show();
-            qrStage.setTitle("QR Code - " + book.getTitle());
-            qrStage.setResizable(false);
 
             BookCardController.setQrCode(QR);
+            return true;
         } catch (WriterException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void setManageBookController(AdminManageBookFormController adminManageBookFormController) {
+        this.manageBookController =adminManageBookFormController;
     }
 }

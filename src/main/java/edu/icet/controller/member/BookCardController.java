@@ -74,8 +74,8 @@ public class BookCardController {
 
     @FXML
     void btnViewDetailsOnAction(ActionEvent event) {
-        if (book != null){
-            generateQRCode(book,QRCode);
+        if (book != null && QRCode!= null){
+            viewQRCode(book,QRCode);
         }else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("No QR is assigned to this book");
@@ -83,7 +83,7 @@ public class BookCardController {
         }
 
     }
-    public void generateQRCode(Book book, Image QRCode){
+    public void viewQRCode(Book book, Image QRCode){
 
             VBox vBox = new VBox(new ImageView(QRCode));
             vBox.setAlignment(Pos.CENTER);

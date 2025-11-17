@@ -24,4 +24,6 @@ public interface RentalManagementService {
     int generateNextRentalId();
 
     boolean addRentalRecord(int memberID, int bookID, LocalDate value, LocalDate issueDate, RentalStatus rentalStatus);
+
+    Boolean getBookRentalStatus(int bookId);
 }

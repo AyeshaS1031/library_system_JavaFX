@@ -15,7 +15,11 @@ public interface BookManagementService {
 
     int getTotalBookCount();
 
-    void deleteBook(int bookId);
+    boolean deleteBook(int bookId);
 
     boolean updateAvailableQuantity(int bookID);
+
+    Boolean addBook(String title, String author, String category, String qty);
+
+    int getLastBookId();
 }

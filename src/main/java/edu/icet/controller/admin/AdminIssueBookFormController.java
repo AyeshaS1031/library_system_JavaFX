@@ -61,6 +61,12 @@ public class AdminIssueBookFormController implements Initializable {
     BookManagementService bookManagementService = new BookManagementServiceImpl();
     RentalManagementService rentalManagementService=  new RentalManagementServiceImpl();
 
+    AdminManageBookFormController controller;
+
+    public void setController(AdminManageBookFormController controller) {
+        this.controller = controller;
+    }
+
     @FXML
     void btnCancelOnAction(ActionEvent event) {
         Stage stage  = (Stage) btnCancel.getScene().getWindow();
@@ -70,8 +76,8 @@ public class AdminIssueBookFormController implements Initializable {
     @FXML
     void btnIssueBookOnAction(ActionEvent event) {
         LocalDate issueDate = LocalDate.now();
-        int memberID = Integer.parseInt(txtMemberId.getText());
-        int bookID = Integer.parseInt(txtBookId.getText());
+        int memberID = Integer.parseInt(txtMemberId.getText().substring(1));
+        int bookID = Integer.parseInt(txtBookId.getText().substring(1));
 
 
         if(txtMemberId.getText()!= null && txtBookId.getText()!= null ) {
@@ -79,6 +85,7 @@ public class AdminIssueBookFormController implements Initializable {
             if(isAdded) {
                 boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
                 if (isUpdated){
+                    controller.loadBooks();
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setContentText("Issued a book successfully!");
                     alert.showAndWait();

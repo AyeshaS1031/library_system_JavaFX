@@ -44,12 +44,23 @@ public class BookManagementServiceImpl implements BookManagementService {
     }
 
     @Override
-    public void deleteBook(int bookId) {
-        bookRepository.deleteBook(bookId);
+    public boolean deleteBook(int bookId) {
+        return bookRepository.deleteBook(bookId);
     }
 
     @Override
     public boolean updateAvailableQuantity(int bookID) {
         return bookRepository.updateAvailableQty(bookID);
     }
+
+    @Override
+    public Boolean addBook(String title, String author, String category, String qty) {
+        return bookRepository.addBook(title,author,category,qty);
+    }
+
+    @Override
+    public int getLastBookId() {
+        return bookRepository.getLastBookId();
+    }
+
 }

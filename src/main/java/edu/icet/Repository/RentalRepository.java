@@ -25,4 +25,6 @@ public interface RentalRepository {
     int getLastRentalId();
 
     boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus);
+
+    Boolean getBookRentalStatus(int bookId);
 }
