@@ -1,6 +1,5 @@
 package edu.icet.controller.admin;
 
-import com.beust.ah.A;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
@@ -14,23 +13,19 @@ import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
-import edu.icet.model.Rental;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Optional;
 
 public class AdminBookCardController {
@@ -126,7 +121,7 @@ public class AdminBookCardController {
             AdminIssueBookFormController cardController = loader.getController();
             cardController.setBook(book);
 
-            cardController.setController(manageBookController);
+            cardController.setManageBookFormController(manageBookController);
 
             issueBook.centerOnScreen();
             issueBook.show();

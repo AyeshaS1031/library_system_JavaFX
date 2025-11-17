@@ -3,14 +3,12 @@ package edu.icet.Repository.Impl;
 import edu.icet.Repository.MemberRepository;
 import edu.icet.db.DBConnection;
 import edu.icet.model.Member;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.List;
+import java.time.LocalDate;
 
 public class MemberRepositoryImpl implements MemberRepository {
 
@@ -99,6 +97,36 @@ public class MemberRepositoryImpl implements MemberRepository {
             ResultSet resultSet = preparedStatement.executeQuery();
             return resultSet;
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public ResultSet getLastMemberId() {
+        String sql = "SELECT member_id FROM member ORDER BY member_id DESC LIMIT 1";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            return resultSet;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public Boolean addMember(String name, String email, String phone, String address, LocalDate membershipDate, LocalDate expiry) {
+        String sql = "INSERT INTO member(name,email,phone,address,membership_date,membership_expiry) VALUES (?,?,?,?,?,?);";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,name);
+            preparedStatement.setObject(2,email);
+            preparedStatement.setObject(3,phone);
+            preparedStatement.setObject(4,address);
+            preparedStatement.setObject(5,membershipDate);
+            preparedStatement.setObject(6,expiry);
+
+            return preparedStatement.executeUpdate()>0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

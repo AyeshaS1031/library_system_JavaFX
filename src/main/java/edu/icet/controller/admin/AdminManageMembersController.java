@@ -97,13 +97,19 @@ public class AdminManageMembersController implements Initializable {
 
     @FXML
     void btnAddMemberOnAction(ActionEvent event) {
-        try {
-            popupStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_members.fxml"))));
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_add_member.fxml"));
+            popupStage.setScene(new Scene(loader.load()));
+
+            AddMemberFormController controller = loader.getController();
+            controller.setManageMemberFormController(this);
+
             popupStage.centerOnScreen();
             popupStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
     }
 
     @FXML
@@ -179,7 +185,7 @@ public class AdminManageMembersController implements Initializable {
         loadTable();
     }
 
-    private void loadTable() {
+    public void loadTable() {
         members.clear();
         members = memberManagementService.getAllMembers();
         tblMembers.setItems(members);

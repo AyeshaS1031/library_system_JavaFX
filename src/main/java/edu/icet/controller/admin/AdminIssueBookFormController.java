@@ -10,18 +10,14 @@ import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.model.Book;
 import edu.icet.model.Member;
-import edu.icet.model.Rental;
 import edu.icet.model.RentalStatus;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import javafx.stage.Window;
 
 import java.net.URL;
 import java.time.LocalDate;
@@ -61,10 +57,10 @@ public class AdminIssueBookFormController implements Initializable {
     BookManagementService bookManagementService = new BookManagementServiceImpl();
     RentalManagementService rentalManagementService=  new RentalManagementServiceImpl();
 
-    AdminManageBookFormController controller;
+    AdminManageBookFormController manageBookFormController;
 
-    public void setController(AdminManageBookFormController controller) {
-        this.controller = controller;
+    public void setManageBookFormController(AdminManageBookFormController manageBookFormController) {
+        this.manageBookFormController = manageBookFormController;
     }
 
     @FXML
@@ -85,7 +81,7 @@ public class AdminIssueBookFormController implements Initializable {
             if(isAdded) {
                 boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
                 if (isUpdated){
-                    controller.loadBooks();
+                    manageBookFormController.loadBooks();
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setContentText("Issued a book successfully!");
                     alert.showAndWait();

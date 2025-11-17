@@ -3,7 +3,7 @@ package edu.icet.Service;
 import edu.icet.model.Member;
 import javafx.collections.ObservableList;
 
-import java.sql.SQLException;
+import java.time.LocalDate;
 
 public interface MemberManagementService {
     Member searchMember(String MemberID);
@@ -19,4 +19,8 @@ public interface MemberManagementService {
     int getTotalMemberCount() ;
 
     ObservableList<Member> getAllMembers() ;
+
+    int getLastMemberID();
+
+    Boolean addMember(String name, String email, String phone, String address, LocalDate membershipDate, LocalDate expiry);
 }

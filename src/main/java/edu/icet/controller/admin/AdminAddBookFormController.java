@@ -47,9 +47,8 @@ public class AdminAddBookFormController implements Initializable {
 
     @FXML
     void btnAddBookOnActon(ActionEvent event) {
-        btnAddBook.setDisable(true);
         if(txtTitle.getText()!= null && txtAuthor.getText()!= null && txtCategory.getText()!= null && txtQty.getText()!= null){
-            btnAddBook.setDisable(false);
+
             Boolean isAdded= bookManagementService.addBook(txtTitle.getText(),txtAuthor.getText(),txtCategory.getText(),txtQty.getText());
             if (isAdded){
                 controller.loadBooks();

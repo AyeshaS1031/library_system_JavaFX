@@ -9,7 +9,7 @@ import javafx.collections.ObservableList;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.List;
+import java.time.LocalDate;
 
 public class MemberManagementServiceImpl implements MemberManagementService {
 
@@ -68,7 +68,8 @@ public class MemberManagementServiceImpl implements MemberManagementService {
         ResultSet resultSet = memberRepository.getAllMembers();
         try{
             while(resultSet.next()){
-                memberList.add( new Member(resultSet.getInt("member_id"),
+                memberList.add( new Member(
+                        resultSet.getInt("member_id"),
                         resultSet.getString("name"),
                         resultSet.getString("email"),
                         resultSet.getString("phone"),
@@ -81,5 +82,22 @@ public class MemberManagementServiceImpl implements MemberManagementService {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public int getLastMemberID() {
+        ResultSet resultSet = memberRepository.getLastMemberId();
+        try {
+            resultSet.next();
+            return resultSet.getInt(1);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public Boolean addMember(String name, String email, String phone, String address, LocalDate membershipDate, LocalDate expiry) {
+        return memberRepository.addMember(name,email,phone,address,membershipDate,expiry);
     }
 }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="592.0" prefWidth="459.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.admin.AddMemberFormController">
+    <children>
+        <BorderPane layoutX="2.0" layoutY="1.0" prefHeight="574.0" prefWidth="491.0">
+         <center>
+            <AnchorPane prefHeight="591.0" prefWidth="525.0" BorderPane.alignment="CENTER">
+               <children>
+                  <ImageView fitHeight="640.0" fitWidth="491.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <image>
+                        <Image url="@../img/add%20member.png" />
+                     </image>
+                  </ImageView>
+                  <JFXButton fx:id="btnCancel" layoutX="35.0" layoutY="528.0" onAction="#btnCancelOnActon" prefHeight="28.0" prefWidth="178.0" style="-fx-background-color: #b50202; -fx-background-radius: 8;" text="Cancel" textFill="#fcfcfc" />
+                  <JFXButton fx:id="btnAddMember" layoutX="232.0" layoutY="528.0" onAction="#btnAddMemberOnActon" prefHeight="28.0" prefWidth="222.0" style="-fx-background-color: black; -fx-background-radius: 8;" text="Add Member" textFill="#fcfcfc" />
+                  <Label layoutX="34.0" layoutY="26.0" prefHeight="38.0" prefWidth="208.0" style="-fx-background-color: white;" text=" Add New Member">
+                     <font>
+                        <Font name="Arial Bold" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="38.0" layoutY="73.0" prefHeight="24.0" prefWidth="81.0" style="-fx-background-color: white;" text="Member Id" />
+                  <Label layoutX="38.0" layoutY="143.0" prefHeight="24.0" prefWidth="81.0" style="-fx-background-color: white;" text="Member Name" />
+                  <Label layoutX="38.0" layoutY="217.0" prefHeight="24.0" prefWidth="81.0" style="-fx-background-color: white;" text="Phone" />
+                  <Label layoutX="38.0" layoutY="291.0" prefHeight="24.0" prefWidth="94.0" style="-fx-background-color: white;" text="Street Address" />
+                  <Label layoutX="38.0" layoutY="366.0" prefHeight="24.0" prefWidth="94.0" style="-fx-background-color: white;" text="City" />
+                  <Label layoutX="37.0" layoutY="453.0" prefHeight="24.0" prefWidth="111.0" style="-fx-background-color: white;" text=" Membership Date" />
+                  <Label layoutX="213.0" layoutY="366.0" prefHeight="24.0" prefWidth="94.0" style="-fx-background-color: white;" text="State" />
+                  <Label layoutX="213.0" layoutY="217.0" prefHeight="24.0" prefWidth="94.0" style="-fx-background-color: white;" text="Email" />
+                  <Label fx:id="lblMemberId" alignment="CENTER" layoutX="160.0" layoutY="105.0" prefHeight="23.0" prefWidth="172.0" style="-fx-background-color: #e1e1e1;" text="Label" />
+                  <JFXTextField fx:id="txtName" focusColor="#d6def8" layoutX="51.0" layoutY="176.0" prefHeight="25.0" prefWidth="372.0" unFocusColor="WHITE" />
+                  <JFXTextField fx:id="txtPhone" focusColor="#d6def8" layoutX="46.0" layoutY="250.0" prefHeight="25.0" prefWidth="129.0" unFocusColor="WHITE" />
+                  <JFXTextField fx:id="txtEmail" focusColor="#d6def8" layoutX="225.0" layoutY="250.0" prefHeight="25.0" prefWidth="196.0" unFocusColor="WHITE" />
+                  <JFXTextField fx:id="txtStreetAddress" focusColor="#d6def8" layoutX="50.0" layoutY="323.0" prefHeight="25.0" prefWidth="373.0" unFocusColor="WHITE" />
+                  <JFXTextField fx:id="txtCity" focusColor="#d6def8" layoutX="48.0" layoutY="398.0" prefHeight="25.0" prefWidth="147.0" unFocusColor="WHITE" />
+                  <JFXTextField fx:id="txtState" focusColor="#d6def8" layoutX="225.0" layoutY="398.0" prefHeight="25.0" prefWidth="221.0" unFocusColor="WHITE" />
+                  <DatePicker fx:id="dateMembershipDate" layoutX="39.0" layoutY="484.0" prefHeight="25.0" prefWidth="415.0" />
+               </children>
+            </AnchorPane>
+         </center>
+        </BorderPane>
+    </children>
+</AnchorPane>

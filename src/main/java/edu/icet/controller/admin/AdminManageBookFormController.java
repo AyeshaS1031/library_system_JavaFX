@@ -99,7 +99,7 @@ public class AdminManageBookFormController implements Initializable {
             popUpStage.setScene(new Scene(loader.load()));
 
             AdminIssueBookFormController controller = loader.getController();
-            controller.setController(this);
+            controller.setManageBookFormController(this);
 
             popUpStage.centerOnScreen();
             popUpStage.show();
