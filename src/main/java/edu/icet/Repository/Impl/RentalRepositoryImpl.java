@@ -186,7 +186,7 @@ public class RentalRepositoryImpl implements RentalRepository {
 
     @Override
     public Boolean getBookRentalStatus(int bookId) {
-        String sql = "SELECT COUNT(*) FROM rental WHERE book_id = ? AND return_date IS NULL";
+        String sql = "SELECT COUNT(*) FROM rental WHERE book_id = ? AND return_date IS NULL;";
         try {
             PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
 
@@ -196,6 +196,54 @@ public class RentalRepositoryImpl implements RentalRepository {
                 return true;
             }
             return false;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public boolean isBookRentedByMember(String bookId, String memberId) {
+        String sql = "SELECT COUNT(*) FROM rental WHERE book_id = ? AND member_id = ? AND return_date IS NULL;";
+        try {
+            PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,bookId);
+            preparedStatement.setObject(2,memberId);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while(resultSet.next() && resultSet.getInt(1)>0) {
+                return true;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return false;
+    }
+
+    @Override
+    public ResultSet getRentalById(String memberId, String bookId) {
+        String sql = "SELECT * FROM rental where member_id = ? AND book_id = ?";
+        try{
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,memberId);
+            preparedStatement.setObject(2,bookId);
+            return preparedStatement.executeQuery();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public boolean updateRentalrecord(String memberId, String bookId, LocalDate today, String fine) {
+        String sql = "UPDATE rental SET return_date = ?, fine = ?, status = 'RETURNED' WHERE member_id = ? AND book_id= ? ;";
+        try{
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,today);
+            preparedStatement.setObject(2,fine);
+            preparedStatement.setObject(3,memberId);
+            preparedStatement.setObject(4,bookId);
+
+            return preparedStatement.executeUpdate()>0;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

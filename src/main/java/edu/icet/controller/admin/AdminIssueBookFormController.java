@@ -62,6 +62,11 @@ public class AdminIssueBookFormController implements Initializable {
     public void setManageBookFormController(AdminManageBookFormController manageBookFormController) {
         this.manageBookFormController = manageBookFormController;
     }
+    private AdminDashboardFormController adminDashboardController;
+
+    public void setDashboardController(AdminDashboardFormController adminDashboardController) {
+        this.adminDashboardController = adminDashboardController;
+    }
 
     @FXML
     void btnCancelOnAction(ActionEvent event) {
@@ -82,6 +87,7 @@ public class AdminIssueBookFormController implements Initializable {
                 boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
                 if (isUpdated){
                     manageBookFormController.loadBooks();
+                    adminDashboardController.loadDashboard();
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setContentText("Issued a book successfully!");
                     alert.showAndWait();
@@ -97,7 +103,13 @@ public class AdminIssueBookFormController implements Initializable {
 
     @FXML
     void txtBookIdOnAction(ActionEvent event) {
-        txtBookTitle.setText(book.getTitle());
+        int bookId = Integer.parseInt(txtBookId.getText().substring(1));
+        if(book != null) {
+            txtBookTitle.setText(book.getTitle());
+        }else{
+            Book returnbook = bookManagementService.searchBookById(bookId);
+            txtBookTitle.setText(returnbook.getTitle());
+        }
     }
 
     @FXML
@@ -123,6 +135,7 @@ public class AdminIssueBookFormController implements Initializable {
         rental_id++;
         lblRentalId.setText(String.format("R%03d", rental_id));
     }
+
 
 
 }

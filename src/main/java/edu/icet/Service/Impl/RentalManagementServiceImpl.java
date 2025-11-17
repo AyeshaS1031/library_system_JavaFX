@@ -9,6 +9,9 @@ import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
 import javafx.collections.ObservableList;
 
+import java.sql.Date;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -59,5 +62,38 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     @Override
     public Boolean getBookRentalStatus(int bookId) {
         return rentalRepository.getBookRentalStatus(bookId);
+    }
+
+    @Override
+    public boolean isBookRentedByMember(String bookId, String memberId) {
+        return rentalRepository.isBookRentedByMember(bookId,memberId);
+    }
+
+    @Override
+    public Rental getRentalById(String memberId, String bookId) {
+        ResultSet resultSet = rentalRepository.getRentalById(memberId,bookId);
+        try {
+            resultSet.next();
+            Date date = resultSet.getDate("return_date");
+            LocalDate returnDate = (date != null) ? date.toLocalDate(): null;
+            return new Rental(
+                    resultSet.getInt("rental_id"),
+                    resultSet.getInt("member_id"),
+                    resultSet.getInt("book_id"),
+                    resultSet.getDate("issue_date").toLocalDate(),
+                    resultSet.getDate("due_date").toLocalDate(),
+                    returnDate,
+                    resultSet.getDouble("fine"),
+                    RentalStatus.valueOf(resultSet.getString("status"))
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public boolean updateRentalRecord(String memberId, String bookId, LocalDate today, String fine) {
+        return rentalRepository.updateRentalrecord(memberId,bookId,today,fine);
     }
 }

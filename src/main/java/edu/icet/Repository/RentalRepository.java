@@ -6,6 +6,7 @@ import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
 import javafx.collections.ObservableList;
 
+import java.sql.ResultSet;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -27,4 +28,10 @@ public interface RentalRepository {
     boolean addRentalRecord(int memberID, int bookID, LocalDate dueDate, LocalDate issueDate, RentalStatus rentalStatus);
 
     Boolean getBookRentalStatus(int bookId);
+
+    boolean isBookRentedByMember(String bookId, String memberId);
+
+    ResultSet getRentalById(String memberId, String bookId);
+
+    boolean updateRentalrecord(String memberId, String bookId, LocalDate today, String fine);
 }

@@ -68,8 +68,8 @@ public class AdminDashboardFormController implements Initializable {
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
 
-    Stage stage = CreateStage.createAdminStage();
-    Stage issueBook = CreateStage.createPopUp();
+    Stage adminStage = CreateStage.createAdminStage();
+    Stage popUpStage = CreateStage.createPopUp();
 
     private void setLabels(){
 
@@ -82,9 +82,14 @@ public class AdminDashboardFormController implements Initializable {
     @FXML
     void btnIssueBooksOnAction(ActionEvent event) {
         try {
-            issueBook.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_issue_book.fxml")))); ;
-            issueBook.centerOnScreen();
-            issueBook.show();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
+            popUpStage.setScene(new Scene(loader.load()));
+
+            AdminIssueBookFormController controller = loader.getController();
+            controller.setDashboardController(this);
+
+            popUpStage.centerOnScreen();
+            popUpStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -98,8 +103,8 @@ public class AdminDashboardFormController implements Initializable {
     @FXML
     void btnManageBooksOnAction(ActionEvent event) {
         try {
-           stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_books.fxml")))); ;
-           stage.show();
+           adminStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_books.fxml")))); ;
+           adminStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -109,8 +114,8 @@ public class AdminDashboardFormController implements Initializable {
     @FXML
     void btnManageMembersOnAction(ActionEvent event) {
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_members.fxml")))); ;
-            stage.show();
+            adminStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_manage_members.fxml")))); ;
+            adminStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -129,6 +134,18 @@ public class AdminDashboardFormController implements Initializable {
 
     @FXML
     void btnReturnBooksOnAction(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_return_book.fxml"));
+            popUpStage.setScene(new Scene(loader.load()));
+
+            ReturnBookFormController controller = loader.getController();
+            controller.setDashboardController(this);
+
+            popUpStage.centerOnScreen();
+            popUpStage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 
@@ -139,6 +156,10 @@ public class AdminDashboardFormController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+       loadDashboard();
+    }
+
+    public void loadDashboard() {
         setLabels();
         displayRecentActivity();
     }
