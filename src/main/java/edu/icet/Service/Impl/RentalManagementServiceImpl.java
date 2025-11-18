@@ -7,6 +7,7 @@ import edu.icet.model.ActiveRental;
 import edu.icet.model.Rental;
 import edu.icet.model.RentalTable;
 import edu.icet.model.RentalStatus;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.sql.Date;
@@ -17,6 +18,8 @@ import java.util.List;
 
 public class RentalManagementServiceImpl implements RentalManagementService {
     RentalRepository rentalRepository = new RentalRepositoryImpl();
+
+    ObservableList rentalList = FXCollections.observableArrayList();
     @Override
     public int getActiveRentalCount(int memberId) {
         return rentalRepository.countRentalsByStatus(memberId, RentalStatus.ACTIVE);
@@ -33,8 +36,8 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     }
 
     @Override
-    public ObservableList<RentalTable> getAllRentals(int memberId) {
-        return rentalRepository.getAllRentals(memberId);
+    public ObservableList<RentalTable> getAllMyRentalsById(int memberId) {
+        return rentalRepository.getAllMyRentalsById(memberId);
     }
 
     @Override
@@ -95,5 +98,34 @@ public class RentalManagementServiceImpl implements RentalManagementService {
     @Override
     public boolean updateRentalRecord(String memberId, String bookId, LocalDate today, String fine) {
         return rentalRepository.updateRentalrecord(memberId,bookId,today,fine);
+    }
+
+    @Override
+    public ObservableList getAllRentals() {
+        ResultSet resultSet = rentalRepository.getAllRentals();
+        try {
+            while (resultSet.next()) {
+                Date date = resultSet.getDate("return_date");
+                LocalDate returnDate = (date != null) ? date.toLocalDate() : null;
+                rentalList.add(new Rental(
+                        resultSet.getInt("rental_id"),
+                        resultSet.getInt("member_id"),
+                        resultSet.getInt("book_id"),
+                        resultSet.getDate("issue_date").toLocalDate(),
+                        resultSet.getDate("due_date").toLocalDate(),
+                        returnDate,
+                        resultSet.getDouble("fine"),
+                        RentalStatus.valueOf(resultSet.getString("status")))
+                );
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return rentalList;
+    }
+
+    @Override
+    public void updateDueDate(int rentalID) {
+        rentalRepository.updateDueDate(rentalID);
     }
 }

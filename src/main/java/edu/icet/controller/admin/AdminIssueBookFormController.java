@@ -86,8 +86,8 @@ public class AdminIssueBookFormController implements Initializable {
             if(isAdded) {
                 boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
                 if (isUpdated){
-                    manageBookFormController.loadBooks();
-                    adminDashboardController.loadDashboard();
+//                    manageBookFormController.loadBooks();
+//                    adminDashboardController.loadDashboard();
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setContentText("Issued a book successfully!");
                     alert.showAndWait();

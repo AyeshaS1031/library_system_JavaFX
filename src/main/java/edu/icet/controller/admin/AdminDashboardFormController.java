@@ -60,6 +60,9 @@ public class AdminDashboardFormController implements Initializable {
     private Label lblTotalOverDues;
 
     @FXML
+    private JFXButton btnRecords;
+
+    @FXML
     private VBox vBoxRecentActivity;
 
     BookManagementService bookManagementService = new BookManagementServiceImpl();
@@ -90,6 +93,16 @@ public class AdminDashboardFormController implements Initializable {
 
             popUpStage.centerOnScreen();
             popUpStage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    void btnRecordsOnAction(ActionEvent event) {
+        try {
+            adminStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_rental_records.fxml"))));
+            adminStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

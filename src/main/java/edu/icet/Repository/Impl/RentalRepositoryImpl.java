@@ -74,7 +74,7 @@ public class RentalRepositoryImpl implements RentalRepository {
 
 
     @Override
-    public ObservableList<RentalTable> getAllRentals(int memberId) {
+    public ObservableList<RentalTable> getAllMyRentalsById(int memberId) {
         ObservableList<RentalTable> rentals = FXCollections.observableArrayList();
 
         String sql=("SELECT rental.rental_id, rental.member_id ,rental.book_id, rental.issue_date, rental.due_date, rental.return_date, rental.status, book.title" +
@@ -138,7 +138,7 @@ public class RentalRepositoryImpl implements RentalRepository {
 
     @Override
     public int getOverDueRentalsCount(LocalDate today) {
-        String sql = "SELECT COUNT(*) FROM rental WHERE due_date <= ? AND return_date IS NULL AND status = 'OVERDUE' ;";
+        String sql = "SELECT COUNT(*) FROM rental WHERE due_date < ? AND return_date IS NULL AND status = 'OVERDUE' ;";
         try {
             PreparedStatement preparedStatement = DBConnection.getInstance().getConnection().prepareStatement(sql);
             preparedStatement.setObject(1,today);
@@ -244,6 +244,30 @@ public class RentalRepositoryImpl implements RentalRepository {
             preparedStatement.setObject(4,bookId);
 
             return preparedStatement.executeUpdate()>0;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public ResultSet getAllRentals() {
+        String sql = "SELECT * FROM rental ;";
+        try{
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            return preparedStatement.executeQuery();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public void updateDueDate(int rentalID) {
+        String sql = "UPDATE rental SET status = 'OVERDUE' WHERE rental_id = ? ;";
+        try{
+            PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);
+            preparedStatement.setObject(1,rentalID);
+            preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

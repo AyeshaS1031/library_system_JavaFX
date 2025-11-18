@@ -17,7 +17,7 @@ public interface RentalRepository {
 
     List<ActiveRental> activeRentalsById(int memberId);
 
-    ObservableList<RentalTable> getAllRentals(int memberId);
+    ObservableList<RentalTable> getAllMyRentalsById(int memberId);
 
     ObservableList<Rental> getAllActiveRentals();
 
@@ -34,4 +34,8 @@ public interface RentalRepository {
     ResultSet getRentalById(String memberId, String bookId);
 
     boolean updateRentalrecord(String memberId, String bookId, LocalDate today, String fine);
+
+    ResultSet getAllRentals();
+
+    void updateDueDate(int rentalID);
 }

@@ -230,6 +230,7 @@ public class MemberDashboardFormController {
 
         Label dueDate;
         if(LocalDate.now().isAfter(activeRental.getDueDate())) {
+            updateDueDate(activeRental.getRentalID());
             dueDate = new Label("Overdue: " + activeRental.getDueDate());
             dueDate.setStyle("-fx-text-fill: #ff0000 ; -fx-font-weight: bold;");
             dueDate.setLayoutX(20);
@@ -247,6 +248,10 @@ public class MemberDashboardFormController {
 
         card.getChildren().addAll(title, dueDate, status);
         return card;
+    }
+
+    private void updateDueDate(int rentalID) {
+        rentalManagementService.updateDueDate(rentalID);
     }
 
     public void setCart(List<CartItem> cartItems) {

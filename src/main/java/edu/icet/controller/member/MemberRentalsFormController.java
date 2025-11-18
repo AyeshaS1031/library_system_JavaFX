@@ -177,7 +177,7 @@ public class MemberRentalsFormController implements Initializable {
 
     private void loadTableRentals() {
         myRentalList.clear();
-        myRentalList = rentalManagementService.getAllRentals(member.getMemberId());
+        myRentalList = rentalManagementService.getAllMyRentalsById(member.getMemberId());
         tblMyRentals.setItems(myRentalList);
     }
 
