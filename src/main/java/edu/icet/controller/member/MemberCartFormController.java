@@ -3,6 +3,8 @@ package edu.icet.controller.member;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
+import edu.icet.Service.Impl.ReservationRequestServiceImpl;
+import edu.icet.Service.ReservationRequestService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.Book;
 import edu.icet.model.CartItem;
@@ -53,10 +55,11 @@ public class MemberCartFormController {
     private VBox vBoxCartItems;
 
     BookManagementService bookManagementService= new BookManagementServiceImpl();
+    ReservationRequestService reservationRequestService= new ReservationRequestServiceImpl();
 
     Stage memberStage = CreateStage.createMemberStage();
 
-    private List<CartItem> rentalRequest;
+    private CartItem resevedBook;
 
     private List<CartItem> booksInCart;
     private  Member member;
@@ -75,6 +78,15 @@ public class MemberCartFormController {
 
     public void setMember( Member member) {
         this.member=member;
+        displayExistingReservation(member.getMemberId());
+    }
+
+    private void displayExistingReservation(int memberId) {
+        List<Book> reserveRequest = reservationRequestService.getRequest(memberId);
+        for(Book book: reserveRequest){
+            AnchorPane card = createReservationCard(book);
+            vBoxReservations.getChildren().add(card);
+        }
     }
 
     private void loadCart(List<CartItem> booksInCart) {
@@ -116,24 +128,29 @@ public class MemberCartFormController {
 
     @FXML
     void btnConfirmRequestOnAction(ActionEvent event) {
-        setReservation(booksInCart);
-        booksInCart.clear();
-        vBoxCartItems.getChildren().clear();
-    }
-
-    private void setReservation(List<CartItem> booksInCart) {
-        this.rentalRequest=booksInCart;
-        displayReservation(rentalRequest);
-    }
-
-    private void displayReservation(List<CartItem> rentalRequest) {
-        vBoxCartItems.getChildren().clear();
-        for(CartItem confirmedBook: rentalRequest){
-            Book book = bookManagementService.searchBookById(confirmedBook.getBookId());
-            AnchorPane card = createReservationCard(book);
-            vBoxReservations.getChildren().add(card);
+        for(CartItem reserveBook: booksInCart) {
+            boolean ifReservationExist = reservationRequestService.searchRequestIfExist(reserveBook, member.getMemberId());
+            if(!ifReservationExist){
+            boolean isRequested= reservationRequestService.addRequestToRent(reserveBook, member.getMemberId());
+            if(isRequested) {
+                setReservation(reserveBook);
+                vBoxCartItems.getChildren().clear();
+            }
+            }
         }
+        booksInCart.clear();
+    }
 
+    private void setReservation(CartItem reserveBook) {
+        this.resevedBook=reserveBook;
+        displayReservation(resevedBook);
+    }
+
+    private void displayReservation(CartItem reservedBook) {
+        vBoxCartItems.getChildren().clear();
+        Book book = bookManagementService.searchBookById(reservedBook.getBookId());
+        AnchorPane card = createReservationCard(book);
+        vBoxReservations.getChildren().add(card);
     }
 
     private AnchorPane createReservationCard(Book book) {
@@ -156,8 +173,8 @@ public class MemberCartFormController {
         category.setLayoutY(20);
         category.setStyle("-fx-background-color: #74da8f; -fx-background-radius: 5; -fx-font-weight: bold;");
 
-        Label requestStatus = new Label("Pending"); //Fix the request status later
-        requestStatus.setLayoutX(300);
+        Label requestStatus = new Label(reservationRequestService.getRequestStatus(book.getBookId(),member.getMemberId()));
+        requestStatus.setLayoutX(280);
         requestStatus.setLayoutY(50);
         requestStatus.setStyle("-fx-background-color: #da6a6a; -fx-background-radius: 5; -fx-font-weight: bold;");
 
@@ -239,4 +256,5 @@ public class MemberCartFormController {
     void btnNotificationOnAction(ActionEvent event) {
 
     }
+
 }

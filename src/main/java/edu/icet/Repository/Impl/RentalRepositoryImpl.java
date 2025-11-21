@@ -50,7 +50,7 @@ public class RentalRepositoryImpl implements RentalRepository {
         String sql=("SELECT rental.rental_id, rental.book_id, rental.issue_date, rental.due_date, rental.status, book.title" +
                 "        FROM rental" +
                 "        JOIN book ON rental.book_id = book.book_id" +
-                "        WHERE rental.member_id = ? AND rental.status = 'ACTIVE';");
+                "        WHERE rental.member_id = ? AND rental.status IN ('ACTIVE', 'OVERDUE');");
 
         try {
             PreparedStatement preparedStatement =DBConnection.getInstance().getConnection().prepareStatement(sql);

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="895.0" prefWidth="1279.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.admin.RequestFormController">
+    <children>
+        <BorderPane layoutX="-6.0" prefHeight="917.0" prefWidth="1368.0">
+            <top>
+                <HBox prefHeight="50.0" prefWidth="1376.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                            <children>
+                                <ImageView fitHeight="50.0" fitWidth="1354.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../img/admin-topbar.png" />
+                                    </image>
+                                </ImageView>
+                                <Label layoutX="218.0" layoutY="19.0" text="Rental Records">
+                                    <font>
+                                        <Font name="Arial Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </AnchorPane>
+                    </children>
+                </HBox>
+            </top>
+            <left>
+                <VBox prefHeight="824.0" prefWidth="169.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                            <children>
+                                <ImageView fitHeight="853.0" fitWidth="169.0" layoutX="12.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../img/admin-sidebar.png" />
+                                    </image>
+                                </ImageView>
+                                <JFXButton fx:id="btnAdminDashboard" buttonType="RAISED" layoutX="30.0" layoutY="70.0" onAction="#btnAdminDashboardOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Dashboard" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnManageBooks" buttonType="RAISED" layoutX="29.0" layoutY="130.0" onAction="#btnManageBooksOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Manage Books" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnManageMembers" buttonType="RAISED" layoutX="29.0" layoutY="190.0" onAction="#btnManageMembersOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Manage Members" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnIssueBooks" buttonType="RAISED" layoutX="29.0" layoutY="250.0" onAction="#btnIssueBooksOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Issue Books" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnReturnBooks" buttonType="RAISED" layoutX="29.0" layoutY="311.0" onAction="#btnReturnBooksOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Return Books" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnRequests" buttonType="RAISED" layoutX="29.0" layoutY="371.0" onAction="#btnRequestsOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Requests" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnReports" buttonType="RAISED" layoutX="29.0" layoutY="491.0" onAction="#btnReportsOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Reports" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnSettings" buttonType="RAISED" layoutX="29.0" layoutY="552.0" onAction="#btnSettingsOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Settings" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnLogout" buttonType="RAISED" layoutX="29.0" layoutY="613.0" onAction="#btnLogoutOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Logout" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                                <JFXButton fx:id="btnRecords" buttonType="RAISED" layoutX="29.0" layoutY="431.0" onAction="#btnRecordsOnAction" prefHeight="32.0" prefWidth="121.0" style="-fx-background-color: #000000;" text="Records" textFill="WHITE">
+                                    <font>
+                                        <Font name="Arial" size="12.0" />
+                                    </font>
+                                </JFXButton>
+                            </children>
+                        </AnchorPane>
+                    </children>
+                </VBox>
+            </left>
+            <center>
+                <StackPane prefHeight="903.0" prefWidth="1199.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <ScrollPane fx:id="anchorPaneRequests" prefHeight="904.0" prefWidth="1199.0">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1159.0" prefWidth="1199.0">
+                                    <children>
+                                        <ImageView fitHeight="979.0" fitWidth="1186.0" layoutX="-1.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="107.0" AnchorPane.leftAnchor="-1.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="-1.0">
+                                            <image>
+                                                <Image url="@../img/rental-record.png" />
+                                            </image>
+                                        </ImageView>
+                                        <ScrollPane fx:id="scrollPaneRequests" layoutX="80.0" layoutY="157.0" prefHeight="531.0" prefWidth="958.0">
+                                            <content>
+                                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="963.0" />
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </AnchorPane>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </StackPane>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>
