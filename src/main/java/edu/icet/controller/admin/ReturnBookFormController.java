@@ -142,7 +142,7 @@ public class ReturnBookFormController {
     private String calculateFine(LocalDate today, LocalDate dueDate) {
         if (today.isAfter(dueDate)){
             long days = ChronoUnit.DAYS.between(dueDate, today);
-            double fine = days * 5.0;
+            double fine = days * 10.0;
             return String.valueOf(fine);
         }
         return "0.0";

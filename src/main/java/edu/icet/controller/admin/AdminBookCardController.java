@@ -11,7 +11,6 @@ import edu.icet.Service.Impl.BookManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
 import edu.icet.Service.RentalManagementService;
 import edu.icet.Stage.CreateStage;
-import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
@@ -64,7 +63,7 @@ public class AdminBookCardController {
 
 
     private Book book;
-    private AdminManageBookFormController manageBookController;
+    private ManageBookFormController manageBookController;
 
     public void setBook(Book book) {
         this.book = book;
@@ -118,7 +117,7 @@ public class AdminBookCardController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
         try {
             issueBook.setScene(new Scene(loader.load()));
-            AdminIssueBookFormController cardController = loader.getController();
+            IssueBookFormController cardController = loader.getController();
             cardController.setBook(book);
 
             cardController.setManageBookFormController(manageBookController);
@@ -150,14 +149,14 @@ public class AdminBookCardController {
             BitMatrix bitMatrix = new QRCodeWriter().encode(data, BarcodeFormat.QR_CODE, 200, 200);
             Image QR = SwingFXUtils.toFXImage(MatrixToImageWriter.toBufferedImage(bitMatrix), null);
 
-            BookCardController.setQrCode(QR);
+            edu.icet.controller.member.BookCardController.setQrCode(QR);
             return true;
         } catch (WriterException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public void setManageBookController(AdminManageBookFormController adminManageBookFormController) {
+    public void setManageBookController(ManageBookFormController adminManageBookFormController) {
         this.manageBookController =adminManageBookFormController;
     }
 }

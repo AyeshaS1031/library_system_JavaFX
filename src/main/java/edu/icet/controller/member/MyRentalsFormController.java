@@ -27,7 +27,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-public class MemberRentalsFormController implements Initializable {
+public class MyRentalsFormController implements Initializable {
     ObservableList<RentalTable> myRentalList = FXCollections.observableArrayList();
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
@@ -123,7 +123,7 @@ public class MemberRentalsFormController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
             memberStage.setScene(new Scene(loader.load()));
-            MemberCartFormController controller=loader.getController();
+            CartFormController controller=loader.getController();
             controller.setMember(member);
             controller.setCart(cartItems);
             memberStage.show();

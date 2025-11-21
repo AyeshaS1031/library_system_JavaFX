@@ -23,7 +23,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 
-public class AdminIssueBookFormController implements Initializable {
+public class IssueBookFormController implements Initializable {
 
     @FXML
     private DatePicker DateDueDate;
@@ -57,9 +57,9 @@ public class AdminIssueBookFormController implements Initializable {
     BookManagementService bookManagementService = new BookManagementServiceImpl();
     RentalManagementService rentalManagementService=  new RentalManagementServiceImpl();
 
-    AdminManageBookFormController manageBookFormController;
+    ManageBookFormController manageBookFormController;
 
-    public void setManageBookFormController(AdminManageBookFormController manageBookFormController) {
+    public void setManageBookFormController(ManageBookFormController manageBookFormController) {
         this.manageBookFormController = manageBookFormController;
     }
     private AdminDashboardFormController adminDashboardController;

@@ -3,6 +3,7 @@
 <?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXComboBox?>
 <?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -15,7 +16,7 @@
             <Image url="@../img/Login.png" />
          </image>
       </ImageView>
-      <JFXTextField fx:id="txtMemberID" layoutX="521.0" layoutY="376.0" opacity="0.53" prefHeight="37.0" prefWidth="316.0" />
+      <JFXTextField fx:id="txtUserID" layoutX="521.0" layoutY="376.0" opacity="0.53" prefHeight="37.0" prefWidth="316.0" />
       <JFXTextField fx:id="txtPassword" layoutX="522.0" layoutY="456.0" opacity="0.53" prefHeight="37.0" prefWidth="316.0" />
       <JFXComboBox fx:id="cmboRole" layoutX="519.0" layoutY="531.0" prefHeight="37.0" prefWidth="316.0" promptText=" select your role" style="-fx-background-color: #ffffff;" unFocusColor="BLACK" />
       <JFXButton fx:id="btnLogin" buttonType="RAISED" layoutX="609.0" layoutY="585.0" onAction="#btnLoginOnAction" prefHeight="25.0" prefWidth="139.0" style="-fx-background-color: #000000;" text="Login" textFill="WHITE">
@@ -23,5 +24,6 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </JFXButton>
+      <Label fx:id="lblCreateAccount" layoutX="587.0" layoutY="621.0" onMouseClicked="#lblCreateAccountOnAction" text="Don't have an account? Create one" />
    </children>
 </AnchorPane>

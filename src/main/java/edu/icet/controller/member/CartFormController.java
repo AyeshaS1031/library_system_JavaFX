@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.List;
 
 
-public class MemberCartFormController {
+public class CartFormController {
 
     @FXML
     private JFXButton btnMemberDashboard;
@@ -241,7 +241,7 @@ public class MemberCartFormController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
             memberStage.setScene(new Scene(loader.load()));
-            MemberRentalsFormController controller = loader.getController();
+            MyRentalsFormController controller = loader.getController();
             controller.setMember(member);
             controller.setCart(booksInCart);
             memberStage.show();

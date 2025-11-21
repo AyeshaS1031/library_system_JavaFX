@@ -5,7 +5,6 @@ import com.jfoenix.controls.JFXTextField;
 import edu.icet.Service.BookManagementService;
 import edu.icet.Service.Impl.BookManagementServiceImpl;
 import edu.icet.Stage.CreateStage;
-import edu.icet.controller.member.BookCardController;
 import edu.icet.model.Book;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -22,7 +21,7 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-public class AdminManageBookFormController implements Initializable {
+public class ManageBookFormController implements Initializable {
 
     @FXML
     private JFXButton btnAddBook;
@@ -71,7 +70,7 @@ public class AdminManageBookFormController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_addbbook.fxml"));
             popUpStage.setScene(new Scene(loader.load()));
 
-            AdminAddBookFormController controller = loader.getController();
+            AddBookFormController controller = loader.getController();
             controller.setController(this);
 
             popUpStage.centerOnScreen();
@@ -98,7 +97,7 @@ public class AdminManageBookFormController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
             popUpStage.setScene(new Scene(loader.load()));
 
-            AdminIssueBookFormController controller = loader.getController();
+            IssueBookFormController controller = loader.getController();
             controller.setManageBookFormController(this);
 
             popUpStage.centerOnScreen();
@@ -150,7 +149,7 @@ public class AdminManageBookFormController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_book_card.fxml"));
             AnchorPane card = loader.load();
 
-            BookCardController bookCardController = loader.getController();
+            edu.icet.controller.member.BookCardController bookCardController = loader.getController();
             bookCardController.setBook(book);
             gridPaneBook.getChildren().clear();
             gridPaneBook.add(card,0,0);

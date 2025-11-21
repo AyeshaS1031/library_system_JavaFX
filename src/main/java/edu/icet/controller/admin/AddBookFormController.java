@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class AdminAddBookFormController implements Initializable {
+public class AddBookFormController implements Initializable {
 
     @FXML
     private JFXButton btnAddBook;
@@ -39,9 +39,9 @@ public class AdminAddBookFormController implements Initializable {
 
     BookManagementService bookManagementService = new BookManagementServiceImpl();
 
-    AdminManageBookFormController controller;
+    ManageBookFormController controller;
 
-    public void setController(AdminManageBookFormController controller) {
+    public void setController(ManageBookFormController controller) {
         this.controller = controller;
     }
 

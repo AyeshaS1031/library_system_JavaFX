@@ -152,7 +152,7 @@ public class MemberDashboardFormController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_cart.fxml"));
             memberStage.setScene(new Scene(loader.load()));
-            MemberCartFormController controller=loader.getController();
+            CartFormController controller=loader.getController();
             controller.setMember(loggedInMember);
             controller.setCart(cartItems);
             memberStage.show();
@@ -193,7 +193,7 @@ public class MemberDashboardFormController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_rentals.fxml"));
             memberStage.setScene(new Scene(loader.load()));
-            MemberRentalsFormController controller = loader.getController();
+            MyRentalsFormController controller = loader.getController();
             controller.setMember(loggedInMember);
             memberStage.show();
 

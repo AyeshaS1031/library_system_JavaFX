@@ -23,4 +23,6 @@ public interface MemberManagementService {
     int getLastMemberID();
 
     Boolean addMember(String name, String email, String phone, String address, LocalDate membershipDate, LocalDate expiry);
+
+    void updateMemberPassword(String text, String hashedPassword);
 }

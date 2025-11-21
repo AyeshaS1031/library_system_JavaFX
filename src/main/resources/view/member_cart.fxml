@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="469.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.member.MemberCartFormController">
+<AnchorPane prefHeight="469.0" prefWidth="693.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.controller.member.CartFormController">
     <children>
         <BorderPane layoutX="-6.0" prefHeight="917.0" prefWidth="1368.0">
             <top>

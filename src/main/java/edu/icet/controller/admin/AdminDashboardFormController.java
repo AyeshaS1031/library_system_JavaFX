@@ -88,7 +88,7 @@ public class AdminDashboardFormController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/admin_issue_book.fxml"));
             popUpStage.setScene(new Scene(loader.load()));
 
-            AdminIssueBookFormController controller = loader.getController();
+            IssueBookFormController controller = loader.getController();
             controller.setDashboardController(this);
 
             popUpStage.centerOnScreen();

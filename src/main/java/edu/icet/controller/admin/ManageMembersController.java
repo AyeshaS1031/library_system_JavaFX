@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class AdminManageMembersController implements Initializable {
+public class ManageMembersController implements Initializable {
 
 
     @FXML

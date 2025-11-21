@@ -12,11 +12,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
+
+import javafx.scene.input.MouseEvent;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 import java.net.URL;
@@ -32,44 +32,74 @@ public class LoginFormController implements Initializable {
     private ComboBox<?> cmboRole;
 
     @FXML
-    private TextField txtMemberID;
+    private TextField txtUserID;
 
     @FXML
     private TextField txtPassword;
 
+    @FXML
+    private Label lblCreateAccount;
+
     Stage adminDashboard = CreateStage.createAdminStage();
     Stage memberDashboard = CreateStage.createMemberStage();
+    Stage popUpStage = CreateStage.createPopUp();
 
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
 
 
 
     @FXML
+    void lblCreateAccountOnAction(MouseEvent event) {
+        try {
+            popUpStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/create_account.fxml"))));
+            popUpStage.centerOnScreen();
+            popUpStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
     void btnLoginOnAction(ActionEvent event) {
+        String memberId = txtUserID.getText().substring(1);
+
         String role = checkRole();
 
-        if (role == null) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setContentText("Select your role!");
-            alert.showAndWait();
-            return;
-        }
         try {
+            if (role == null) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setContentText("Select your role!");
+                alert.showAndWait();
+                return;
+            }
             if (role.equals("Admin") ) {
-
                 adminDashboard.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_dashboard.fxml"))));
                 adminDashboard.show();
 
             } else if (role.equals("Member") ) {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
-                Scene scene = new Scene(loader.load());
-                MemberDashboardFormController memberDB = loader.getController();
+                Member member = memberManagementService.searchMember(memberId);
 
-                Member member = memberManagementService.searchMember(txtMemberID.getText());
-                memberDB.setMember(member);
+                if (member.getPassword() == null) {
+                    lblCreateAccount.setVisible(true);
+                    return;
+                } else {
+                    lblCreateAccount.setVisible(false);
+                }
 
-                memberDashboard.setScene(scene);
-                memberDashboard.show();
+                if (BCrypt.checkpw(txtPassword.getText(), member.getPassword())) {
+
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/member_dashboard.fxml"));
+                    Scene scene = new Scene(loader.load());
+                    MemberDashboardFormController memberDB = loader.getController();
+                    memberDB.setMember(member);
+
+                    memberDashboard.setScene(scene);
+                    memberDashboard.show();
+                } else {
+
+                    showAlert("Incorrect password!", Alert.AlertType.ERROR);
+                }
 
             }
 
@@ -79,7 +109,15 @@ public class LoginFormController implements Initializable {
 
 
     }
-    public String checkRole(){ //add hashed password and memberID checking later
+
+    private void showAlert(String message, Alert.AlertType alertType) {
+        Alert alert = new Alert(alertType);
+        alert.setTitle("Information");
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    public String checkRole(){
 
         if (cmboRole.getValue().equals("Admin")) {
             return "Admin";
@@ -97,5 +135,9 @@ public class LoginFormController implements Initializable {
         roleList.add("Admin");
         roleList.add("Member");
         cmboRole.setItems(roleList);
+
+        lblCreateAccount.setVisible(false);
+
     }
+
 }

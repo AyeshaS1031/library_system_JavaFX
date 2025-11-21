@@ -10,9 +10,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-import javafx.stage.Window;
 
 import java.net.URL;
 import java.time.LocalDate;
@@ -87,9 +85,9 @@ public class AddMemberFormController implements Initializable {
         memberId++;
         lblMemberId.setText(String.format("M%03d", memberId));
     }
-    private AdminManageMembersController manageMembersController;
+    private ManageMembersController manageMembersController;
 
-    public void setManageMemberFormController(AdminManageMembersController adminManageMembersController) {
+    public void setManageMemberFormController(ManageMembersController adminManageMembersController) {
         this.manageMembersController = adminManageMembersController;
     }
 }
