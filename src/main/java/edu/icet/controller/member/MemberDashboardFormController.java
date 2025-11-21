@@ -3,10 +3,10 @@ package edu.icet.controller.member;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
-import edu.icet.Service.Impl.ReturnRequestServiceImpl;
+import edu.icet.Service.Impl.RequestManagementServiceImpl;
 import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
-import edu.icet.Service.ReturnRequestService;
+import edu.icet.Service.RequestManagementService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.CartItem;
@@ -76,7 +76,8 @@ public class MemberDashboardFormController {
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
-    ReturnRequestService requestMangementService = new ReturnRequestServiceImpl();
+    RequestManagementService requestManagementService = new RequestManagementServiceImpl();
+
     public void setMember(Member member) {
         this.loggedInMember = member;
         setLables(loggedInMember);
@@ -250,15 +251,13 @@ public class MemberDashboardFormController {
 
         btnReturn.setOnAction(event -> {
             RequestReturn(activeRental,btnReturn,loggedInMember);
-            Label returnStatus = new Label(requestMangementService.getRequestStatus(activeRental.getRentalID()));
+            Label returnStatus = new Label(requestManagementService.getReturnRequestStatus(activeRental.getRentalID()));
             returnStatus.setLayoutX(500);
             returnStatus.setLayoutY(50);
             returnStatus.setStyle("-fx-background-colour: Red; ");
             card.getChildren().add(returnStatus);
 
         });
-
-
 
         Label status = new Label(String.valueOf(activeRental.getStatus()));
         status.setLayoutX(400);
@@ -270,9 +269,9 @@ public class MemberDashboardFormController {
     }
 
     private void RequestReturn(ActiveRental activeRental, Button btnReturn, Member loggedInMember) {
-        boolean ifExist = requestMangementService.searchRequestIfExist(activeRental.getRentalID());
+        boolean ifExist = requestManagementService.searchReturnRequestIfExist(activeRental.getRentalID());
         if (!ifExist) {
-            boolean isRequestSent = requestMangementService.RequestReturn(activeRental, loggedInMember);
+            boolean isRequestSent = requestManagementService.requestReturn(activeRental, loggedInMember);
             if (isRequestSent) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setContentText("Request sent successfully!");

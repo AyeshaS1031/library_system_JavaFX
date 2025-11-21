@@ -142,7 +142,12 @@ public class AdminDashboardFormController implements Initializable {
 
     @FXML
     void btnRequestsOnAction(ActionEvent event) {
-
+        try {
+            adminStage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/admin_requests.fxml"))));
+            adminStage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML

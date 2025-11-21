@@ -82,7 +82,7 @@ public class AdminIssueBookFormController implements Initializable {
 
 
         if(txtMemberId.getText()!= null && txtBookId.getText()!= null ) {
-            boolean ifBookalreadyRented = rentalManagementService.isBookRentedByMember(txtBookId.getText(), txtMemberId.getText());
+            boolean ifBookalreadyRented = rentalManagementService.isBookRentedByMember(String.valueOf(bookID), String.valueOf(memberID));
             if (!ifBookalreadyRented) {
                 boolean isAdded = rentalManagementService.addRentalRecord(memberID, bookID, DateDueDate.getValue(), issueDate, RentalStatus.ACTIVE);
                 if (isAdded) {
