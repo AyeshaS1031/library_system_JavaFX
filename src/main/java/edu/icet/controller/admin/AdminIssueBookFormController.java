@@ -82,20 +82,31 @@ public class AdminIssueBookFormController implements Initializable {
 
 
         if(txtMemberId.getText()!= null && txtBookId.getText()!= null ) {
-            boolean isAdded = rentalManagementService.addRentalRecord(memberID, bookID, DateDueDate.getValue(), issueDate, RentalStatus.ACTIVE);
-            if(isAdded) {
-                boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
-                if (isUpdated){
-//                    manageBookFormController.loadBooks();
-//                    adminDashboardController.loadDashboard();
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setContentText("Issued a book successfully!");
-                    alert.showAndWait();
-                }else{
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setContentText("Something went wrong, try again!!");
-                    alert.showAndWait();
+            boolean ifBookalreadyRented = rentalManagementService.isBookRentedByMember(txtBookId.getText(), txtMemberId.getText());
+            if (!ifBookalreadyRented) {
+                boolean isAdded = rentalManagementService.addRentalRecord(memberID, bookID, DateDueDate.getValue(), issueDate, RentalStatus.ACTIVE);
+                if (isAdded) {
+                    boolean isUpdated = bookManagementService.updateAvailableQuantity(bookID);
+                    if (isUpdated) {
+                        if (manageBookFormController != null) {
+                            manageBookFormController.loadBooks();
+                        }
+                        if (adminDashboardController != null) {
+                            adminDashboardController.loadDashboard();
+                        }
+                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                        alert.setContentText("Issued a book successfully!");
+                        alert.showAndWait();
+                    } else {
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setContentText("Something went wrong, try again!!");
+                        alert.showAndWait();
+                    }
                 }
+            }else{
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setContentText("Rental blocked: Member has not returned their previous copy of this book");
+                alert.showAndWait();
             }
         }
 
