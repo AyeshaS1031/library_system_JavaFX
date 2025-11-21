@@ -210,8 +210,8 @@ public class RentalRepositoryImpl implements RentalRepository {
             preparedStatement.setObject(2,memberId);
 
             ResultSet resultSet = preparedStatement.executeQuery();
-            while(resultSet.next() && resultSet.getInt(1)>0) {
-                return true;
+            while(resultSet.next()) {
+                return resultSet.getInt(1)>0;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);

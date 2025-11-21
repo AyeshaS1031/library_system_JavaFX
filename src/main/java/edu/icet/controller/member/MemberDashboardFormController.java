@@ -3,8 +3,10 @@ package edu.icet.controller.member;
 import com.jfoenix.controls.JFXButton;
 import edu.icet.Service.Impl.MemberManagementServiceImpl;
 import edu.icet.Service.Impl.RentalManagementServiceImpl;
+import edu.icet.Service.Impl.ReturnRequestServiceImpl;
 import edu.icet.Service.MemberManagementService;
 import edu.icet.Service.RentalManagementService;
+import edu.icet.Service.ReturnRequestService;
 import edu.icet.Stage.CreateStage;
 import edu.icet.model.ActiveRental;
 import edu.icet.model.CartItem;
@@ -14,6 +16,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -73,7 +76,7 @@ public class MemberDashboardFormController {
 
     RentalManagementService rentalManagementService = new RentalManagementServiceImpl();
     MemberManagementService memberManagementService = new MemberManagementServiceImpl();
-
+    ReturnRequestService requestMangementService = new ReturnRequestServiceImpl();
     public void setMember(Member member) {
         this.loggedInMember = member;
         setLables(loggedInMember);
@@ -90,6 +93,7 @@ public class MemberDashboardFormController {
             lblMemberSinceDate.setText(String.valueOf(loggedInMember.getMembershipDate()));
             lblMemberExpiryDate.setText(String.valueOf(loggedInMember.getMembershipExpiryDate()));
             checkMembershipStatus();
+
         }
     }
 
@@ -123,7 +127,6 @@ public class MemberDashboardFormController {
             Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to Renew Membership!!");
             alert.showAndWait();
         }
-
     }
 
     @FXML
@@ -191,7 +194,6 @@ public class MemberDashboardFormController {
             memberStage.setScene(new Scene(loader.load()));
             MemberRentalsFormController controller = loader.getController();
             controller.setMember(loggedInMember);
-            System.out.println(loggedInMember);
             memberStage.show();
 
         } catch (IOException e) {
@@ -241,13 +243,52 @@ public class MemberDashboardFormController {
             dueDate.setLayoutY(50);
         }
 
+        Button btnReturn = new Button("Request Return");
+        btnReturn.setLayoutX(500);
+        btnReturn.setLayoutY(20);
+        btnReturn.setStyle("-fx-background-colour: green; ");
+
+        btnReturn.setOnAction(event -> {
+            RequestReturn(activeRental,btnReturn,loggedInMember);
+            Label returnStatus = new Label(requestMangementService.getRequestStatus(activeRental.getRentalID()));
+            returnStatus.setLayoutX(500);
+            returnStatus.setLayoutY(50);
+            returnStatus.setStyle("-fx-background-colour: Red; ");
+            card.getChildren().add(returnStatus);
+
+        });
+
+
+
         Label status = new Label(String.valueOf(activeRental.getStatus()));
         status.setLayoutX(400);
         status.setLayoutY(20);
         status.setStyle("-fx-text-fill: green; -fx-font-weight: bold;");
 
-        card.getChildren().addAll(title, dueDate, status);
+        card.getChildren().addAll(title, dueDate, btnReturn ,status);
         return card;
+    }
+
+    private void RequestReturn(ActiveRental activeRental, Button btnReturn, Member loggedInMember) {
+        boolean ifExist = requestMangementService.searchRequestIfExist(activeRental.getRentalID());
+        if (!ifExist) {
+            boolean isRequestSent = requestMangementService.RequestReturn(activeRental, loggedInMember);
+            if (isRequestSent) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setContentText("Request sent successfully!");
+                alert.showAndWait();
+                btnReturn.setDisable(true);
+            } else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setContentText("Try again");
+                alert.showAndWait();
+            }
+        }else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Requst is already made! ");
+            alert.showAndWait();
+        }
+
     }
 
     private void updateDueDate(int rentalID) {
